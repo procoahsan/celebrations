@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "dev:preview": "next dev -p 3001"
+    "dev:preview": "next dev -p 3001",
+    "build:preview": "next build",
+    "start:preview": "next start -p 3002"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -6,14 +6,14 @@ create type public.booking_status as enum ('requested','confirmed','cancelled','
 
 create table public.site_settings (
   id uuid primary key default gen_random_uuid(),
-  business_name text not null default 'Celebrations06',
+  business_name text not null default 'The Celebrations',
   contact_email text,
   phone text,
   whatsapp text,
   instagram_url text,
   location text,
   service_areas text,
-  timezone text not null default 'Asia/Karachi',
+  timezone text not null default 'America/Chicago',
   updated_at timestamptz not null default now()
 );
 
@@ -64,7 +64,7 @@ create table public.consultation_bookings (
   customer_email text not null,
   starts_at timestamptz not null,
   ends_at timestamptz not null,
-  timezone text not null default 'Asia/Karachi',
+  timezone text not null default 'America/Chicago',
   status public.booking_status not null default 'requested',
   google_event_id text unique,
   meet_url text,

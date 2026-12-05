@@ -46,4 +46,4 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export const fmtDate = (iso: string | null | undefined, tz = process.env.DEFAULT_TIMEZONE || "America/Chicago") =>
-  iso ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: tz }).format(new Date(iso)) : "–";
+  iso ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: tz }).format(new Date(iso)) : "–";

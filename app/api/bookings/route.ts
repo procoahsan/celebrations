@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     console.error("[bookings] calendar", e); // booking stays "requested" for manual confirmation
   }
 
-  const when = new Intl.DateTimeFormat("en-GB", { timeZone: env.timezone, dateStyle: "full", timeStyle: "short" }).format(start);
+  const when = new Intl.DateTimeFormat("en-US", { timeZone: env.timezone, dateStyle: "full", timeStyle: "short", timeZoneName: "short" }).format(start);
   await Promise.all([
     sendEmail({
       to: input.email,

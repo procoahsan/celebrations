@@ -24,9 +24,10 @@ export async function sendEmail(options: { to: string | string[]; subject: strin
   try {
     const resend = new Resend(env.resendKey);
     const { error } = await resend.emails.send({ from: env.resendFrom!, to: options.to, subject: options.subject, html: options.html, replyTo: options.replyTo, attachments: options.attachments });
-    if (error) return { sent: false, reason: error.message };
+    if (error) { console.error("[email] not sent:", error.message); return { sent: false, reason: error.message }; }
     return { sent: true };
   } catch (e) {
+    console.error("[email] not sent:", e);
     return { sent: false, reason: e instanceof Error ? e.message : "Unknown email error" };
   }
 }

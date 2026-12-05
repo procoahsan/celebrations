@@ -3,14 +3,14 @@ import { useMemo, useState, type KeyboardEvent } from "react";
 
 interface Day { date: string; slots: string[] }
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // US weeks start on Sunday
 const pad = (n: number) => String(n).padStart(2, "0");
 const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
-const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-const longLabel = new Intl.DateTimeFormat("en-GB", { dateStyle: "full", timeZone: "UTC" });
+const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const longLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: "UTC" });
 
 /**
- * Full month calendar for consultation dates: every day of the month is shown, bookable days are
+ * Full month calendar (Sunday-first, US style) for consultation dates: every day of the month is shown, bookable days are
  * highlighted with their number of open times, and past / unavailable days are visibly disabled.
  * Arrow keys move between days (roving tabindex), Enter/Space selects.
  */
@@ -28,7 +28,7 @@ export default function MonthCalendar({ days, selected, onSelect }: { days: Day[
   const shift = (delta: number) => setView(({ y, m }) => { const d = new Date(Date.UTC(y, m + delta, 1)); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; });
 
   const cells = useMemo(() => {
-    const firstDow = (new Date(Date.UTC(view.y, view.m, 1)).getUTCDay() + 6) % 7; // Monday-first
+    const firstDow = new Date(Date.UTC(view.y, view.m, 1)).getUTCDay(); // Sunday-first
     const count = new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate();
     return [...Array(firstDow).fill(null), ...Array.from({ length: count }, (_, i) => iso(view.y, view.m, i + 1))] as (string | null)[];
   }, [view]);

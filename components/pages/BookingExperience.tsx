@@ -6,6 +6,14 @@ import MonthCalendar from "./MonthCalendar";
 interface Availability { timezone: string; rulesConfigured: boolean; calendarLive: boolean; bookingEnabled: boolean; slotMinutes: number; days: { date: string; weekday: number; slots: string[] }[] }
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; status: string; meetUrl: string | null; when: string } | { kind: "error"; message: string; fields?: Record<string, string[]> };
 
+/** "America/Chicago" → "Central Time" for visitors. */
+const zoneName = (tz: string) => {
+  try {
+    const long = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "long" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value ?? tz;
+    return long.replace(/ (Standard|Daylight) /, " ");
+  } catch { return tz; }
+};
+
 export default function BookingExperience() {
   const root = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<Availability | null>(null);
@@ -21,10 +29,10 @@ export default function BookingExperience() {
   useEffect(() => { load(); }, []);
 
   const fmt = useMemo(() => data && {
-    weekday: new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" }),
-    month: new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" }),
-    time: new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: data.timezone }),
-    full: new Intl.DateTimeFormat("en-GB", { dateStyle: "full", timeZone: "UTC" }),
+    weekday: new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }),
+    month: new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }),
+    time: new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: data.timezone }),
+    full: new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: "UTC" }),
   }, [data]);
 
   const current = data?.days.find((d) => d.date === day);
@@ -50,7 +58,7 @@ export default function BookingExperience() {
       <section aria-labelledby="pick-heading" className="min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-nocturne/15 pb-4">
           <h2 id="pick-heading" className="display text-4xl">Choose a time</h2>
-          {data && <p className="label text-nocturne/60">Times in {data.timezone.replace("_", " ")} · {data.slotMinutes} min · video call</p>}
+          {data && <p className="label text-nocturne/60">Times in {zoneName(data.timezone)} · {data.slotMinutes} min · video call</p>}
         </div>
         {data && !data.calendarLive && <p className="mt-4 text-sm text-nocturne/60">Showing our studio hours. Your request is confirmed by our team{data.bookingEnabled ? "" : " once online booking is connected"}.</p>}
         {loadError && <p role="alert" className="mt-6">Availability couldn&apos;t load. Please refresh or use the contact page.</p>}
@@ -80,7 +88,7 @@ export default function BookingExperience() {
         <h2 id="summary-heading" className="display text-4xl">Your consultation</h2>
         <dl className="mt-6 divide-y divide-ivory/15 border-y border-ivory/15">
           <div className="flex justify-between py-3"><dt className="label text-mist">Format</dt><dd>Google Meet video call</dd></div>
-          <div className="flex justify-between py-3"><dt className="label text-mist">When</dt><dd>{slot && data ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: data.timezone }).format(new Date(slot)) : "Choose a time"}</dd></div>
+          <div className="flex justify-between py-3"><dt className="label text-mist">When</dt><dd>{slot && data ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: data.timezone }).format(new Date(slot)) : "Choose a time"}</dd></div>
         </dl>
 
         {status.kind === "done" ? (
