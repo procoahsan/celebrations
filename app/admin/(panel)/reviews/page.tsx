@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { addTestimonial, moderateTestimonial, runInstagramImport } from "@/lib/admin/actions";
 import { instagramConnected } from "@/lib/integrations/instagram";
 import { Badge, Card, Empty, Field, PageHead, btn, btnGhost, fmtDate, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 export default async function Reviews({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status = "pending" } = await searchParams;
@@ -14,7 +15,7 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
   return (
     <>
       <PageHead title="Review moderation">
-        {connected && <form action={runInstagramImport}><button className={btnGhost}>Import latest Instagram comments</button></form>}
+        {connected && <form action={runInstagramImport}><Submit className={btnGhost}>Import latest Instagram comments</Submit></form>}
       </PageHead>
       <p className="mb-6 max-w-2xl text-sm text-neutral-600">Only <strong>approved</strong> reviews appear on the website. Instagram comments arrive here as pending, either through the webhook, the import button, or entered manually with their Instagram link. Approve genuine client reviews only.</p>
       <div className="mb-6 flex gap-2 text-sm">
@@ -31,9 +32,9 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
               <form action={moderateTestimonial} className="mt-4 flex flex-wrap items-center gap-2">
                 <input type="hidden" name="id" value={t.id} />
                 <label className="mr-2 flex items-center gap-1.5 text-sm"><input type="checkbox" name="featured" defaultChecked={t.featured} /> Featured</label>
-                {t.status !== "approved" && <button name="status" value="approved" className={btn}>Approve</button>}
-                {t.status !== "hidden" && <button name="status" value="hidden" className={btnGhost}>Hide</button>}
-                {t.status === "approved" && <button name="status" value="" className={btnGhost}>Save</button>}
+                {t.status !== "approved" && <Submit name="status" value="approved" className={btn}>Approve</Submit>}
+                {t.status !== "hidden" && <Submit name="status" value="hidden" className={btnGhost}>Hide</Submit>}
+                {t.status === "approved" && <Submit name="status" value="" className={btnGhost}>Save</Submit>}
               </form>
             </Card>
           ))}
@@ -45,7 +46,7 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
             <Field label="Review text (exactly as written)"><textarea name="quote" required rows={5} className={input} /></Field>
             <Field label="Occasion (optional)"><input name="event_type" className={input} /></Field>
             <Field label="Instagram link" hint="Required: the post or comment where the client wrote this."><input name="source_url" type="url" required pattern="https://(www\.)?instagram\.com/.*" className={input} /></Field>
-            <button className={btn}>Add as pending</button>
+            <Submit className={btn}>Add as pending</Submit>
           </form>
         </Card>
       </div>

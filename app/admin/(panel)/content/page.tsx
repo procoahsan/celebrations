@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { saveContent } from "@/lib/admin/actions";
 import { getSiteContent } from "@/lib/content";
 import { Card, Field, PageHead, btn, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 const FIELDS: Array<[keyof Awaited<ReturnType<typeof getSiteContent>>, string, boolean?]> = [
   ["heroTitle", "Opening title (3 words animate best)"], ["heroStatement", "Opening statement", true], ["transformationTitle", "Transformation chapter"],
@@ -30,7 +31,7 @@ export default async function ContentAdmin() {
           <Field label="WhatsApp number"><input name="whatsapp" defaultValue={c.whatsapp ?? ""} className={input} /></Field>
           <Field label="Location / service area"><input name="location" defaultValue={c.location ?? ""} className={input} /></Field>
           <Field label="Instagram URL"><input name="instagram_url" type="url" defaultValue={c.instagramUrl} className={input} /></Field>
-          <button className={`${btn} w-max`}>Save content</button>
+          <Submit className={`${btn} w-max`}>Save content</Submit>
         </Card>
       </form>
     </>

@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/admin/auth";
 import { updateBooking } from "@/lib/admin/actions";
 import { Badge, Card, Empty, PageHead, btnGhost, fmtDate, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 export default async function Bookings({ searchParams }: { searchParams: Promise<{ past?: string }> }) {
   const { past } = await searchParams;
@@ -29,7 +30,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
                 <input type="hidden" name="id" value={b.id} />
                 <select name="status" defaultValue={b.status} className={`${input} w-auto`}>{["requested", "confirmed", "rescheduled", "cancelled"].map((s) => <option key={s}>{s}</option>)}</select>
                 {!b.google_event_id && <input name="meet_url" placeholder="Meet URL (manual)" defaultValue={b.meet_url ?? ""} className={`${input} w-44`} />}
-                <button className={btnGhost}>Update</button>
+                <Submit className={btnGhost}>Update</Submit>
               </form>
             </Card>
           ))}

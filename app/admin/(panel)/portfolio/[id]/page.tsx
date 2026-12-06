@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { deleteProject, removeProjectMedia, setCover, updateProject, uploadProjectMedia } from "@/lib/admin/actions";
 import { publicStorageUrl } from "@/lib/supabase/service";
 import { Card, Field, PageHead, btn, btnGhost, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 type Media = { id: string; storage_path: string; poster_path: string | null; media_type: string; alt_text: string | null };
 
@@ -25,7 +26,7 @@ export default async function ProjectAdmin({ params }: { params: Promise<{ id: s
             <input type="hidden" name="project_id" value={p.id} />
             <Field label="Photos or videos" hint="JPG/PNG/WebP or MP4. Portrait media suits the site's arched frames. Keep videos short and under ~8 MB."><input type="file" name="files" accept="image/*,video/mp4,video/webm" multiple required className="text-sm" /></Field>
             <Field label="Alt text (describes the media)"><input name="alt" className={input} placeholder="Ivory floral arch with crystal strands" /></Field>
-            <button className={btn}>Upload</button>
+            <Submit className={btn}>Upload</Submit>
           </form>
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
             {media.map((m) => {
@@ -36,9 +37,9 @@ export default async function ProjectAdmin({ params }: { params: Promise<{ id: s
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {m.media_type === "video" ? <video src={src} muted playsInline preload="metadata" className="aspect-[3/4] w-full bg-black object-cover" /> : <img src={src} alt={m.alt_text ?? ""} className="aspect-[3/4] w-full object-cover" />}
                   <div className="flex gap-1 p-2">
-                    {!cover && <form action={setCover}><input type="hidden" name="project_id" value={p.id} /><input type="hidden" name="media_id" value={m.id} /><button className={`${btnGhost} text-xs`}>Make cover</button></form>}
+                    {!cover && <form action={setCover}><input type="hidden" name="project_id" value={p.id} /><input type="hidden" name="media_id" value={m.id} /><Submit className={`${btnGhost} text-xs`}>Make cover</Submit></form>}
                     {cover && <span className="px-2 py-1 text-xs text-amber-700">Cover</span>}
-                    <form action={removeProjectMedia} className="ml-auto"><input type="hidden" name="project_id" value={p.id} /><input type="hidden" name="media_id" value={m.id} /><button className={`${btnGhost} text-xs`}>Remove</button></form>
+                    <form action={removeProjectMedia} className="ml-auto"><input type="hidden" name="project_id" value={p.id} /><input type="hidden" name="media_id" value={m.id} /><Submit className={`${btnGhost} text-xs`}>Remove</Submit></form>
                   </div>
                 </div>
               );
@@ -57,10 +58,10 @@ export default async function ProjectAdmin({ params }: { params: Promise<{ id: s
               <Field label="Order (lower first)"><input type="number" name="position" defaultValue={p.position ?? 0} className={input} /></Field>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="published" defaultChecked={p.published} /> Published on the website</label>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="featured" defaultChecked={p.featured} /> Featured</label>
-              <button className={btn}>Save project</button>
+              <Submit className={btn}>Save project</Submit>
             </form>
           </Card>
-          <form action={deleteProject}><input type="hidden" name="id" value={p.id} /><button className="text-sm text-rose-700 hover:underline">Delete project</button></form>
+          <form action={deleteProject}><input type="hidden" name="id" value={p.id} /><Submit className="text-sm text-rose-700 hover:underline">Delete project</Submit></form>
         </div>
       </div>
     </>

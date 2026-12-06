@@ -4,6 +4,7 @@ import { env, integrations } from "@/lib/env";
 import { readToken } from "@/lib/server/tokens";
 import { instagramRedirectUri } from "@/lib/integrations/instagram";
 import { Badge, Card, PageHead, btn, btnGhost } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 export default async function Integrations({ searchParams }: { searchParams: Promise<{ error?: string; connected?: string }> }) {
   const { error, connected } = await searchParams;
@@ -33,7 +34,7 @@ export default async function Integrations({ searchParams }: { searchParams: Pro
             </div>
             <div className="flex gap-2">
               {r.connect && <a href={r.connect} className={btn}>Connect</a>}
-              {r.provider && <form action={disconnectIntegration}><input type="hidden" name="provider" value={r.provider} /><button className={btnGhost}>Disconnect</button></form>}
+              {r.provider && <form action={disconnectIntegration}><input type="hidden" name="provider" value={r.provider} /><Submit className={btnGhost}>Disconnect</Submit></form>}
             </div>
           </Card>
         ))}

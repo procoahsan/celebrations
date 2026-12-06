@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { addBlackout, removeBlackout, saveAvailability } from "@/lib/admin/actions";
 import { DEFAULT_RULES } from "@/lib/server/availability";
 import { Card, Field, PageHead, btn, btnGhost, fmtDate, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -33,7 +34,7 @@ export default async function Availability() {
               );
             })}
             <Field label="Consultation length (minutes)"><input type="number" name="slot_minutes" min={15} max={240} step={5} defaultValue={slot} className={`${input} w-32`} /></Field>
-            <button className={`${btn} w-max`}>Save hours</button>
+            <Submit className={`${btn} w-max`}>Save hours</Submit>
           </form>
         </Card>
         <Card>
@@ -42,13 +43,13 @@ export default async function Availability() {
             <Field label="From"><input type="datetime-local" name="starts_at" required className={input} /></Field>
             <Field label="To"><input type="datetime-local" name="ends_at" required className={input} /></Field>
             <Field label="Reason (internal)"><input name="reason" className={input} /></Field>
-            <div className="flex items-end"><button className={btn}>Block time</button></div>
+            <div className="flex items-end"><Submit className={btn}>Block time</Submit></div>
           </form>
           <ul className="mt-6 divide-y divide-neutral-100 text-sm">
             {(blackouts ?? []).map((b) => (
               <li key={b.id} className="flex items-center justify-between py-2">
                 <span>{fmtDate(b.starts_at)} → {fmtDate(b.ends_at)} {b.reason && <span className="text-neutral-500">· {b.reason}</span>}</span>
-                <form action={removeBlackout}><input type="hidden" name="id" value={b.id} /><button className={btnGhost}>Remove</button></form>
+                <form action={removeBlackout}><input type="hidden" name="id" value={b.id} /><Submit className={btnGhost}>Remove</Submit></form>
               </li>
             ))}
             {!blackouts?.length && <li className="py-2 text-neutral-500">No blocked periods.</li>}

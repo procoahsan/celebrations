@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { createProject } from "@/lib/admin/actions";
 import { publicStorageUrl } from "@/lib/supabase/service";
 import { Badge, Card, Empty, Field, PageHead, btn, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 export default async function PortfolioAdmin() {
   const { supabase } = await requireAdmin();
@@ -35,7 +36,7 @@ export default async function PortfolioAdmin() {
             <Field label="Title"><input name="title" required className={input} /></Field>
             <Field label="Setting / event type"><input name="event_type" className={input} placeholder="Nikkah ceremony setting" /></Field>
             <Field label="Summary"><textarea name="description" rows={3} className={input} /></Field>
-            <button className={btn}>Create &amp; add media</button>
+            <Submit className={btn}>Create &amp; add media</Submit>
           </form>
         </Card>
       </div>

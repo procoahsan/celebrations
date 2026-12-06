@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { saveTemplate } from "@/lib/admin/actions";
 import { seedTemplates } from "@/lib/seed";
 import { Card, Field, PageHead, btn, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 export default async function Templates() {
   const { supabase } = await requireAdmin();
@@ -26,7 +27,7 @@ export default async function Templates() {
                 <Field label="Slug"><input name="slug" defaultValue={t.slug} className={input} /></Field>
                 <Field label="Order"><input type="number" name="position" defaultValue={t.position} className={input} /></Field>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="published" defaultChecked={t.published} /> Published</label>
-                <button className={`${btn} w-max`}>Save template</button>
+                <Submit className={`${btn} w-max`}>Save template</Submit>
               </div>
               <Field label="Definition (JSON)"><textarea name="definition" defaultValue={JSON.stringify(t.definition, null, 2)} rows={14} className={`${input} font-mono text-xs`} spellCheck={false} /></Field>
             </form>

@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/admin/auth";
 import { markInquiry } from "@/lib/admin/actions";
 import { Badge, Card, Empty, PageHead, btnGhost, fmtDate } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 export default async function Inquiries() {
   const { supabase } = await requireAdmin();
@@ -17,7 +18,7 @@ export default async function Inquiries() {
                 <span className="flex items-center gap-2 text-neutral-500">{fmtDate(m.created_at)} <Badge value={m.handled ? "closed" : "new"} /></span>
               </div>
               <p className="mt-3 whitespace-pre-wrap text-sm">{m.message}</p>
-              <form action={markInquiry} className="mt-3"><input type="hidden" name="id" value={m.id} /><input type="hidden" name="handled" value={String(!m.handled)} /><button className={btnGhost}>{m.handled ? "Reopen" : "Mark handled"}</button></form>
+              <form action={markInquiry} className="mt-3"><input type="hidden" name="id" value={m.id} /><input type="hidden" name="handled" value={String(!m.handled)} /><Submit className={btnGhost}>{m.handled ? "Reopen" : "Mark handled"}</Submit></form>
             </Card>
           ))}
         </div>

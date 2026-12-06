@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { signOut } from "@/lib/admin/actions";
+import Submit from "@/components/admin/Submit";
 
 const NAV = [
   ["Dashboard", "/admin"], ["Studio submissions", "/admin/submissions"], ["Bookings", "/admin/bookings"], ["Availability", "/admin/availability"],
@@ -23,7 +24,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <p className="truncate">{user.email}</p>
           <div className="mt-2 flex gap-3">
             <Link href="/" className="hover:text-neutral-900">View site ↗</Link>
-            <form action={signOut}><button className="hover:text-neutral-900">Sign out</button></form>
+            <form action={signOut}><Submit className="hover:text-neutral-900">Sign out</Submit></form>
           </div>
         </div>
       </aside>

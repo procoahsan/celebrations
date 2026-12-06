@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import { updateSubmission } from "@/lib/admin/actions";
 import { Badge, Card, Field, PageHead, btn, fmtDate, input } from "@/components/admin/ui";
+import Submit from "@/components/admin/Submit";
 
 type Config = {
   eventType?: string; style?: string; templateSlug?: string; palette?: string[];
@@ -70,7 +71,7 @@ export default async function SubmissionDetail({ params }: { params: Promise<{ i
                 <select name="status" defaultValue={s.status} className={input}>{["new", "reviewing", "contacted", "quoted", "confirmed", "closed", "cancelled"].map((o) => <option key={o}>{o}</option>)}</select>
               </Field>
               <Field label="Internal notes"><textarea name="admin_notes" defaultValue={s.admin_notes ?? ""} rows={4} className={input} /></Field>
-              <button className={btn}>Save</button>
+              <Submit className={btn}>Save</Submit>
             </form>
           </Card>
         </div>
