@@ -10,6 +10,7 @@ function LoginForm() {
   const params = useSearchParams();
   const [error, setError] = useState<string | null>(params.get("denied") ? "This account doesn't have admin access." : null);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const supabase = createSupabaseBrowserClient();
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -24,6 +25,16 @@ function LoginForm() {
     router.refresh();
   };
 
+  const forgot = async (form: HTMLFormElement | null) => {
+    if (!supabase || !form) return;
+    const email = String(new FormData(form).get("email") || "").trim();
+    if (!email) return setError("Enter your email above first.");
+    setError(null);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/admin/set-password` });
+    if (error) return setError(error.message);
+    setNotice("If that email has admin access, a link to set a new password is on its way.");
+  };
+
   return (
     <div className="grid min-h-screen place-items-center p-6">
       <div className="w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
@@ -35,7 +46,9 @@ function LoginForm() {
             <label className="grid gap-1.5 text-sm"><span className="font-medium">Email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
             <label className="grid gap-1.5 text-sm"><span className="font-medium">Password</span><input name="password" type="password" required autoComplete="current-password" className={input} /></label>
             {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+            {notice && <p role="status" className="text-sm text-emerald-700">{notice}</p>}
             <button className={btn} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+            <button type="button" onClick={(e) => forgot(e.currentTarget.form)} className="text-sm text-neutral-600 underline">Forgot password?</button>
           </form>
         )}
       </div>

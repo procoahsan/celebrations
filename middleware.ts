@@ -5,7 +5,7 @@ import { createServerClient } from "@supabase/ssr";
 export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  const isLogin = request.nextUrl.pathname === "/admin/login";
+  const isLogin = ["/admin/login", "/admin/set-password"].includes(request.nextUrl.pathname);
   if (!url || !key) return isLogin ? NextResponse.next() : NextResponse.redirect(new URL("/admin/login", request.url));
 
   let response = NextResponse.next({ request });

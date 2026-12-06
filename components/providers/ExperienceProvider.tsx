@@ -17,6 +17,14 @@ export default function ExperienceProvider() {
   const set = useExperience((s) => s.set);
   const reducedMotion = useExperience((s) => s.reducedMotion);
 
+  // Supabase invite / recovery links may land on the site root: hand them to the password page.
+  useEffect(() => {
+    const h = window.location.hash;
+    if (window.location.pathname !== "/admin/set-password" && /type=(invite|recovery|signup|magiclink)/.test(h) && h.includes("access_token")) {
+      window.location.replace(`/admin/set-password${h}`);
+    }
+  }, []);
+
   // Capability detection, once.
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
