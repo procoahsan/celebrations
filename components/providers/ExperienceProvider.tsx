@@ -93,13 +93,14 @@ export default function ExperienceProvider() {
     if (hash) ["wheel", "touchstart", "keydown"].forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
     const jump = () => {
       ScrollTrigger.refresh();
-      const target = hash ? document.querySelector<HTMLElement>(hash) : null;
+      // Only real section anchors (#archive), never auth tokens like #access_token=…
+      const target = /^#[A-Za-z][\w-]*$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
       if (!target || userMoved) return;
       const top = target.getBoundingClientRect().top + window.scrollY;
       if (lenisInstance) lenisInstance.scrollTo(top, { immediate: true, force: true });
       else window.scrollTo(0, top);
     };
-    const timers = hash ? [600, 1500, 3000].map((t) => window.setTimeout(jump, t)) : [window.setTimeout(() => ScrollTrigger.refresh(), 120)];
+    const timers = /^#[A-Za-z][\w-]*$/.test(hash) ? [600, 1500, 3000].map((t) => window.setTimeout(jump, t)) : [window.setTimeout(() => ScrollTrigger.refresh(), 120)];
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       ["wheel", "touchstart", "keydown"].forEach((e) => window.removeEventListener(e, stop));

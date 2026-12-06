@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { btn, input } from "@/components/admin/ui";
 
@@ -10,39 +11,58 @@ import { btn, input } from "@/components/admin/ui";
  */
 export default function SetPasswordPage() {
   const router = useRouter();
-  const supabase = createSupabaseBrowserClient();
+  const started = useRef(false);
+  /** Client holding the one-time session from the email link (in memory only). */
+  const link = useRef<SupabaseClient | null>(null);
   const [state, setState] = useState<"checking" | "ready" | "invalid" | "saving" | "done">("checking");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [resend, setResend] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!supabase) { setState("invalid"); return; }
+    if (started.current) return;
+    started.current = true;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    if (!url || !key) { setState("invalid"); return; }
     (async () => {
       const hash = new URLSearchParams(window.location.hash.slice(1));
       const code = new URLSearchParams(window.location.search).get("code");
+      window.history.replaceState(null, "", "/admin/set-password");
       if (hash.get("error_description")) {
         setError(hash.get("error_code") === "otp_expired"
           ? "This link has already been used or has expired. Email links work only once, and some inboxes open them automatically to scan them. Request a new one below."
           : hash.get("error_description"));
-        window.history.replaceState(null, "", "/admin/set-password");
         setState("invalid");
         return;
       }
+      // Email links from the server carry tokens in the address (implicit flow). The site's normal browser
+      // client only accepts the newer code flow, so this page uses its own in-memory client for the link.
+      const client = createClient(url, key, { auth: { flowType: "implicit", detectSessionInUrl: false, persistSession: false, autoRefreshToken: false } });
       if (hash.get("access_token") && hash.get("refresh_token")) {
-        const { error } = await supabase.auth.setSession({ access_token: hash.get("access_token")!, refresh_token: hash.get("refresh_token")! });
-        if (error) { setError(error.message); setState("invalid"); return; }
+        const { error } = await client.auth.setSession({ access_token: hash.get("access_token")!, refresh_token: hash.get("refresh_token")! });
+        if (error) {
+          console.warn("[set-password]", error.message);
+          setError("This link isn't valid anymore. Request a new one below.");
+          setState("invalid");
+          return;
+        }
+        link.current = client;
       } else if (code) {
-        const { error } = await supabase.auth.exchangeCodeForSession(code);
+        const browser = createSupabaseBrowserClient();
+        const { error } = (await browser?.auth.exchangeCodeForSession(code)) ?? { error: new Error("Sign-in isn't configured.") };
         if (error) { setError(error.message); setState("invalid"); return; }
+        link.current = browser;
+      } else {
+        setState("invalid");
+        return;
       }
-      window.history.replaceState(null, "", "/admin/set-password");
-      const { data } = await supabase.auth.getUser();
+      const { data } = await link.current!.auth.getUser();
       if (!data.user) { setState("invalid"); return; }
       setEmail(data.user.email ?? "");
       setState("ready");
     })();
-  }, [supabase]);
+  }, []);
 
   const requestLink = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,17 +74,20 @@ export default function SetPasswordPage() {
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!supabase) return;
+    if (!link.current) return;
     const f = new FormData(e.currentTarget);
     const password = String(f.get("password"));
     if (password.length < 8) return setError("Please use at least 8 characters.");
     if (password !== String(f.get("confirm"))) return setError("The two passwords don't match.");
     setError(null);
     setState("saving");
-    const { error } = await supabase.auth.updateUser({ password });
+    const { error } = await link.current.auth.updateUser({ password });
     if (error) { setError(error.message); setState("ready"); return; }
+    // Sign in with the new password through the site's cookie-based client, so the admin pages see the session.
+    const browser = createSupabaseBrowserClient();
+    const signIn = await browser?.auth.signInWithPassword({ email, password });
     setState("done");
-    window.setTimeout(() => { router.replace("/admin"); router.refresh(); }, 1200);
+    window.setTimeout(() => { router.replace(signIn && !signIn.error ? "/admin" : "/admin/login"); router.refresh(); }, 1200);
   };
 
   return (
