@@ -14,13 +14,21 @@ export default function SetPasswordPage() {
   const [state, setState] = useState<"checking" | "ready" | "invalid" | "saving" | "done">("checking");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [resend, setResend] = useState<string | null>(null);
 
   useEffect(() => {
     if (!supabase) { setState("invalid"); return; }
     (async () => {
       const hash = new URLSearchParams(window.location.hash.slice(1));
       const code = new URLSearchParams(window.location.search).get("code");
-      if (hash.get("error_description")) { setError(hash.get("error_description")); setState("invalid"); return; }
+      if (hash.get("error_description")) {
+        setError(hash.get("error_code") === "otp_expired"
+          ? "This link has already been used or has expired. Email links work only once, and some inboxes open them automatically to scan them. Request a new one below."
+          : hash.get("error_description"));
+        window.history.replaceState(null, "", "/admin/set-password");
+        setState("invalid");
+        return;
+      }
       if (hash.get("access_token") && hash.get("refresh_token")) {
         const { error } = await supabase.auth.setSession({ access_token: hash.get("access_token")!, refresh_token: hash.get("refresh_token")! });
         if (error) { setError(error.message); setState("invalid"); return; }
@@ -35,6 +43,14 @@ export default function SetPasswordPage() {
       setState("ready");
     })();
   }, [supabase]);
+
+  const requestLink = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const email = String(new FormData(e.currentTarget).get("email") || "");
+    const res = await fetch("/api/admin/password-link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) }).catch(() => null);
+    const json = await res?.json().catch(() => ({}));
+    setResend(res?.ok ? json.message : json?.error ?? "Something went wrong. Please try again.");
+  };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -58,8 +74,12 @@ export default function SetPasswordPage() {
         {state === "checking" && <p className="mt-4 text-sm text-neutral-600">Checking your link…</p>}
         {state === "invalid" && (
           <div className="mt-4 grid gap-3 text-sm text-neutral-700">
-            <p>This link is invalid or has expired{error ? `: ${error}` : "."}</p>
-            <a href="/admin/login" className="text-blue-700 underline">Go to sign in and use “Forgot password?” to get a new link</a>
+            <p>{error ?? "This link is invalid or has expired."}</p>
+            <form onSubmit={requestLink} className="grid gap-3">
+              <label className="grid gap-1.5"><span className="font-medium">Your email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
+              <button className={btn}>Email me a new link</button>
+            </form>
+            {resend && <p role="status" className="text-emerald-700">{resend}</p>}
           </div>
         )}
         {(state === "ready" || state === "saving") && (

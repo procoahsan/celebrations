@@ -30,9 +30,11 @@ function LoginForm() {
     const email = String(new FormData(form).get("email") || "").trim();
     if (!email) return setError("Enter your email above first.");
     setError(null);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/admin/set-password` });
-    if (error) return setError(error.message);
-    setNotice("If that email has admin access, a link to set a new password is on its way.");
+    // Sent from the server so the link works in any browser or device.
+    const res = await fetch("/api/admin/password-link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) }).catch(() => null);
+    const json = await res?.json().catch(() => ({}));
+    if (!res?.ok) return setError(json?.error ?? "Something went wrong. Please try again.");
+    setNotice(json.message);
   };
 
   return (
