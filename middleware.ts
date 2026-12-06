@@ -19,7 +19,9 @@ export async function middleware(request: NextRequest) {
       },
     },
   });
-  const { data: { user } } = await supabase.auth.getUser();
+  // Verifies the session token locally (asymmetric JWT) instead of a network call on every admin request.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? data.claims : null;
   if (!user && !isLogin) return NextResponse.redirect(new URL("/admin/login", request.url));
   return response;
 }

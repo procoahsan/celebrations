@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/motion/gsap";
 import { useExperience } from "@/lib/store";
 
@@ -7,6 +8,7 @@ import { useExperience } from "@/lib/store";
  * Precise-pointer-only cursor. The native cursor is hidden only after this component has mounted
  * and received a real pointer move (class `has-cursor`), so a failure never leaves the user without a cursor.
  * Elements opt in with data-cursor="view|drag|link|hide" and optional data-cursor-label.
+ * The admin portal is a work tool, so it always keeps the normal system cursor.
  */
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
@@ -15,14 +17,15 @@ export default function Cursor() {
   const [mode, setMode] = useState<string>("default");
   const reducedMotion = useExperience((s) => s.reducedMotion);
   const [enabled, setEnabled] = useState(false);
+  const isAdmin = usePathname().startsWith("/admin");
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine) and (hover: hover)");
-    const update = () => setEnabled(fine.matches);
+    const update = () => setEnabled(fine.matches && !isAdmin);
     update();
     fine.addEventListener("change", update);
     return () => fine.removeEventListener("change", update);
-  }, []);
+  }, [isAdmin]);
 
   useEffect(() => {
     if (!enabled || !dot.current || !ring.current) return;

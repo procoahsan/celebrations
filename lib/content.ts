@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { createPublicClient, publicStorageUrl } from "@/lib/supabase/service";
 import { seedCategories, seedContent, seedInstagramPosts, seedProjects, seedTemplates, seedTestimonials } from "@/lib/seed";
 import { latestInstagramPermalinks } from "@/lib/integrations/instagram";
@@ -10,7 +11,9 @@ import type { CelebrationCategory, MediaItem, PortfolioProject, SiteContent, Stu
  * and admin edits appear on the site. Without configuration, the site falls back to seeded, genuine media.
  */
 
-export const getSiteContent = cache(async (): Promise<SiteContent> => {
+/** Cached across requests for 5 minutes (it is read by every page, admin included); saving content refreshes it. */
+export const getSiteContent = cache(() => loadSiteContent());
+const loadSiteContent = unstable_cache(async (): Promise<SiteContent> => {
   const db = createPublicClient();
   if (!db) return seedContent;
   const [{ data: rows }, { data: settings }] = await Promise.all([
@@ -27,7 +30,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent> => {
     whatsapp: settings?.whatsapp ?? seedContent.whatsapp ?? null,
     location: settings?.location ?? seedContent.location ?? null,
   };
-});
+}, ["site-content"], { revalidate: 300, tags: ["site-content"] });
 
 type MediaRow = { storage_path: string; poster_path: string | null; media_type: "image" | "video"; alt_text: string | null; width: number | null; height: number | null };
 const toMedia = (row: MediaRow): MediaItem => ({

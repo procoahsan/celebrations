@@ -5,7 +5,11 @@ export const metadata: Metadata = { title: { default: "Admin", template: "%s · 
 export default function AdminRoot({ children }: { children: React.ReactNode }) {
   return (
     <div className="admin-shell min-h-screen bg-neutral-50 font-sans text-neutral-900 [color-scheme:light]">
-      <style>{`body.grain::after{display:none} html.has-cursor,html.has-cursor *{cursor:auto!important}`}</style>
+      {/* Normal system cursor in the admin: pointer on anything clickable, text cursor in fields. */}
+      <style>{`body.grain::after{display:none}
+        .admin-shell button:not(:disabled), .admin-shell a[href], .admin-shell select, .admin-shell summary,
+        .admin-shell [role="button"], .admin-shell input[type="checkbox"], .admin-shell input[type="file"], .admin-shell label:has(> input[type="checkbox"]) { cursor: pointer; }
+        .admin-shell button:disabled { cursor: not-allowed; }`}</style>
       {children}
     </div>
   );

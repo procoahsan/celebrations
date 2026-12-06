@@ -1,5 +1,5 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "./auth";
 import { cancelConsultationEvent } from "@/lib/integrations/google";
@@ -161,6 +161,7 @@ export async function saveContent(form: FormData) {
   const { data: existing } = await supabase.from("site_settings").select("id").limit(1).maybeSingle();
   if (existing) await supabase.from("site_settings").update(settings).eq("id", existing.id);
   else await supabase.from("site_settings").insert(settings);
+  revalidateTag("site-content");
   revalidatePath("/", "layout");
 }
 
