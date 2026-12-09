@@ -96,17 +96,21 @@ export default function TransformationChapter({ title, sequence }: { title: stri
       tl.to(current.current, { frame: sequence.count - 1, duration: 1, onUpdate: () => draw(current.current.frame) }, 0);
       // The frame grows from the hero's arch to full bleed with a slow cinematic push-in.
       tl.fromTo(q("[data-frame]"), { clipPath: desktop ? "inset(14% 34% 6% 34% round 999px 999px 0 0)" : "inset(16% 14% 10% 14% round 999px 999px 0 0)" },
-        { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0 0)", duration: 0.55, ease: "power2.inOut" }, 0.38);
+        { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0 0)", duration: 0.3, ease: "power2.inOut" }, 0.22);
       tl.fromTo(q("canvas"), { scale: 1.18 }, { scale: 1, duration: 1 }, 0);
-      // The veil arrives exactly as the type turns ivory over the footage.
-      tl.fromTo(q("[data-veil]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 0.36);
+      // Readability rule: the type only turns white AFTER the footage fully covers the page (frame ends at 0.52),
+      // and the dark veil arrives with it. Before that the type stays dark on ivory.
+      const LIGHT_AT = 0.53;
+      tl.fromTo(q("[data-veil]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07 }, LIGHT_AT);
+      // Rose accents become a light rose over the footage (deep rose is unreadable on a dark or busy photo).
+      tl.fromTo(q("[data-ink-accent]"), { color: "#9b1c2e" }, { color: "#f4b4c0", duration: 0.07, immediateRender: false }, LIGHT_AT);
       // Typography in three phases.
-      tl.fromTo(q("[data-phase='0'] [data-word]"), { yPercent: 0 }, { yPercent: -105, stagger: 0.02, duration: 0.12 }, 0.24)
-        .fromTo(q("[data-phase='1'] [data-word]"), { yPercent: 105 }, { yPercent: 0, stagger: 0.025, duration: 0.14 }, 0.3)
+      tl.fromTo(q("[data-phase='0'] [data-word]"), { yPercent: 0 }, { yPercent: -105, stagger: 0.02, duration: 0.1 }, 0.12)
+        .fromTo(q("[data-phase='1'] [data-word]"), { yPercent: 105 }, { yPercent: 0, stagger: 0.025, duration: 0.12 }, 0.18)
         .to(q("[data-phase='1'] [data-word]"), { yPercent: -105, stagger: 0.02, duration: 0.12 }, 0.62)
         .fromTo(q("[data-phase='2'] [data-word]"), { yPercent: 110, rotate: 3 }, { yPercent: 0, rotate: 0, stagger: 0.04, duration: 0.16 }, 0.8)
         // Explicit start values: a plain .to() would capture the current colour, which is already white after a reload, resize or scroll-back.
-        .fromTo(q("[data-ink]"), { color: "#0f0b0c", textShadow: "0 0 0.35em rgba(242,235,225,0.95), 0 0 0.9em rgba(242,235,225,0.7)" }, { color: "#f2ebe1", textShadow: "0 1px 2px rgba(15,11,12,.6), 0 0 0.9em rgba(15,11,12,.55)", duration: 0.12, immediateRender: false }, 0.4)
+        .fromTo(q("[data-ink]"), { color: "#0f0b0c", textShadow: "0 0 0.35em rgba(242,235,225,0.95), 0 0 0.9em rgba(242,235,225,0.7)" }, { color: "#f2ebe1", textShadow: "0 1px 2px rgba(15,11,12,.6), 0 0 0.9em rgba(15,11,12,.55)", duration: 0.07, immediateRender: false }, LIGHT_AT)
         .fromTo(q("[data-progress-bar]"), { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
     });
     return () => mm.revert();
@@ -115,7 +119,7 @@ export default function TransformationChapter({ title, sequence }: { title: stri
 
   const phrase = (text: string, italicIndex = -1) =>
     text.split(" ").map((word, i) => (
-      <span key={i} className={styles.mask}><span data-word className={styles.word}>{i === italicIndex ? <em>{word}</em> : word}</span></span>
+      <span key={i} className={styles.mask}><span data-word className={styles.word}>{i === italicIndex ? <em data-ink-accent>{word}</em> : word}</span></span>
     ));
 
   return (
@@ -126,7 +130,7 @@ export default function TransformationChapter({ title, sequence }: { title: stri
       </div>
 
       <div className={styles.copy} data-ink>
-        <p className="label" data-ink><span className="text-rouge">(02)</span>&nbsp; The Transformation</p>
+        <p className="label" data-ink><span className="text-rouge" data-ink-accent>(02)</span>&nbsp; The Transformation</p>
         <h2 id="transformation-title" className="sr-only">{title}</h2>
         <div className={`display ${styles.phrases}`} aria-hidden>
           <p data-phase="0" className={styles.phrase}>{phrase("An empty room.", 1)}</p>

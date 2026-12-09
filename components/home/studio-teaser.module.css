@@ -1,6 +1,6 @@
 .section { position: relative; background: var(--ivory); color: var(--nocturne); padding: calc(var(--nav-h) + 8vh) var(--gutter) 14vh; overflow: hidden; }
 .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 5vw; align-items: center; }
-.title { margin: 1.6rem 0 1.4rem; font-size: clamp(3.2rem, 7.6vw, 8.6rem); line-height: 0.88; }
+.title { margin: 1.6rem 0 1.4rem; font-size: clamp(3rem, 7vw, 8rem); line-height: 0.98; }
 .title em { color: var(--rouge); }
 .statement { max-width: 28rem; font-size: 1.1rem; margin: 0 0 2.6rem; color: color-mix(in srgb, var(--nocturne) 72%, transparent); }
 
