@@ -93,17 +93,38 @@ export async function teamInbox(): Promise<string | null> {
 
 export interface SendResult { sent: boolean; reason?: string }
 
-export async function sendEmail(options: { to: string | string[]; subject: string; html: string; replyTo?: string; attachments?: { filename: string; content: string }[] }): Promise<SendResult> {
+type EmailOptions = { to: string | string[]; subject: string; html: string; replyTo?: string; attachments?: { filename: string; content: string }[] };
+
+// Resend allows only a couple of requests per second, so the client and team copies of one booking
+// sent together could see one rejected. Sends are queued one after another and retried when limited.
+let queue: Promise<unknown> = Promise.resolve();
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export function sendEmail(options: EmailOptions): Promise<SendResult> {
+  const run = queue.then(() => deliver(options));
+  queue = run.then(() => wait(600), () => wait(600));
+  return run;
+}
+
+async function deliver(options: EmailOptions): Promise<SendResult> {
   if (!integrations.resend) return { sent: false, reason: "Resend is not configured" };
-  try {
-    const resend = new Resend(env.resendKey);
-    // Client replies go to the team inbox unless a caller says otherwise.
-    const replyTo = options.replyTo ?? (await teamInbox()) ?? undefined;
-    const { error } = await resend.emails.send({ from: env.resendFrom!, to: options.to, subject: options.subject, html: options.html, replyTo, attachments: options.attachments });
-    if (error) { console.error("[email] not sent:", error.message); return { sent: false, reason: error.message }; }
-    return { sent: true };
-  } catch (e) {
-    console.error("[email] not sent:", e);
-    return { sent: false, reason: e instanceof Error ? e.message : "Unknown email error" };
+  const resend = new Resend(env.resendKey);
+  // Client replies go to the team inbox unless a caller says otherwise.
+  const replyTo = options.replyTo ?? (await teamInbox()) ?? undefined;
+  let reason = "Unknown email error";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const { error } = await resend.emails.send({ from: env.resendFrom!, to: options.to, subject: options.subject, html: options.html, replyTo, attachments: options.attachments });
+      if (!error) return { sent: true };
+      reason = error.message;
+      const limited = /rate|too many/i.test(`${error.name} ${error.message}`);
+      console.error(`[email] not sent (attempt ${attempt}) to ${String(options.to)}:`, error.name, error.message);
+      if (!limited) break;
+    } catch (e) {
+      reason = e instanceof Error ? e.message : reason;
+      console.error(`[email] not sent (attempt ${attempt}):`, e);
+    }
+    await wait(1100 * attempt);
   }
+  return { sent: false, reason };
 }

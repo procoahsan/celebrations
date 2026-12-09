@@ -36,15 +36,19 @@
   grid-column: 1 / -1;
   grid-row: 2;
   margin: 0;
-  font-size: clamp(3.6rem, 12.4vw, 13.5rem);
-  line-height: 0.84;
+  font-size: clamp(3rem, 8.4vw, 9.25rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
   color: var(--ivory);
-  text-shadow: 0 0.02em 0.04em rgba(15, 11, 12, 0.55), 0 0.04em 0.5em rgba(15, 11, 12, 0.6), 0 0 1.4em rgba(15, 11, 12, 0.45);
+  /* Tight dark halo plus a soft glow so every letter separates from the arch videos behind. */
+  text-shadow: 0 0.02em 0.05em rgba(15, 11, 12, 0.75), 0 0.04em 0.45em rgba(15, 11, 12, 0.7), 0 0 1.2em rgba(15, 11, 12, 0.55);
 }
 .title > span { display: block; will-change: transform; white-space: nowrap; }
 .w0 { text-align: left; }
-.w1 { padding-left: 21vw; color: var(--ivory); }
-.w1 em { color: color-mix(in srgb, var(--ivory) 92%, var(--gilt)); }
+.w1 { padding-left: 16vw; color: var(--ivory); }
+.w1 em { color: color-mix(in srgb, var(--ivory) 78%, var(--gilt)); }
 .w2 { text-align: right; }
 
 .aside {
@@ -82,7 +86,7 @@
 
 @media (max-width: 767px) {
   .copy { padding-bottom: 11vh; }
-  .title { font-size: clamp(2.6rem, 13.6vw, 7rem); }
+  .title { font-size: clamp(2.4rem, 11vw, 5.5rem); }
   .w1 { padding-left: 9vw; }
   .aside { grid-column: 1 / -1; margin-top: 1.5rem; }
   .fallbackSide { display: none; }

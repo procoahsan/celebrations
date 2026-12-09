@@ -22,7 +22,7 @@ export default async function ContactPage() {
           {details.map((d) => (
             <div key={d.label} className="border-t border-nocturne/15 pt-4">
               <dt className="label text-nocturne/60">{d.label}</dt>
-              <dd className="display mt-2 text-3xl">{d.href ? <a href={d.href} target={d.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="hover:text-rouge">{d.value}</a> : d.value}</dd>
+              <dd className="mt-2 break-words font-sans text-xl font-medium tracking-[-0.01em] text-nocturne md:text-[1.6rem]">{d.href ? <a href={d.href} target={d.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="hover:text-rouge">{d.value}</a> : d.value}</dd>
             </div>
           ))}
         </dl>

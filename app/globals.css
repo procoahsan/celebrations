@@ -8,7 +8,7 @@
   --color-gilt: #c8a46a;
   --color-sage: #7d8b6f;
   --color-mist: #a79c93;
-  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -64,15 +64,11 @@ body {
 /* ---------- Typography primitives ---------- */
 .display {
   font-family: var(--font-display);
-  /* 500, not 400: at headline sizes Bodoni hairlines otherwise thin out until letters look broken. */
   font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 0.88;
-  /* Fixed optical size: the automatic display cut makes hairlines vanish at headline sizes. */
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 28;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
 }
-.display em, .display i { font-style: italic; letter-spacing: -0.03em; }
+.display em, .display i { font-style: italic; letter-spacing: -0.015em; }
 .label {
   font-family: var(--font-mono);
   font-size: 11px;

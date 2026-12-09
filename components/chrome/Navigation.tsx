@@ -120,7 +120,7 @@ export default function Navigation({ instagramUrl }: { instagramUrl: string }) {
               {LINKS.map((link, index) => {
                 const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
                 return (
-                  <li key={link.href} className="flex items-baseline gap-4 border-b border-ivory/10 md:gap-8">
+                  <li key={link.href} className="flex items-center gap-4 border-b border-ivory/10 py-1.5 md:gap-8">
                     <span data-menu-index className="label w-8 shrink-0 text-gilt">{String(index + 1).padStart(2, "0")}</span>
                     <span className="block overflow-hidden py-1">
                       <TransitionLink
@@ -132,7 +132,7 @@ export default function Navigation({ instagramUrl }: { instagramUrl: string }) {
                         onFocus={() => setPreview(index)}
                         onClick={() => { if (active) set({ menuOpen: false }); }}
                         aria-current={active ? "page" : undefined}
-                        className="display group relative block text-[clamp(2.3rem,6.4vw,5.6rem)] leading-[1.02] transition-colors duration-500 hover:text-gilt"
+                        className="display group relative block py-1 text-[clamp(1.7rem,3.4vw,3rem)] leading-[1.15] transition-colors duration-500 hover:text-gilt"
                       >
                         <span className="inline-block transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-x-4 group-hover:italic">{link.label}</span>
                         {active && <span className="label absolute -right-2 top-1/2 translate-x-full text-gilt">· here</span>}
@@ -152,7 +152,7 @@ export default function Navigation({ instagramUrl }: { instagramUrl: string }) {
             </div>
             <div className="mt-8 space-y-3">
               <p data-menu-foot className="label text-mist">Event design & atmosphere</p>
-              <a data-menu-foot href={instagramUrl} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1} className="display block text-3xl italic hover:text-gilt">@celebrations06</a>
+              <a data-menu-foot href={instagramUrl} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1} className="display block text-2xl italic hover:text-gilt">@celebrations06</a>
             </div>
           </aside>
         </div>
