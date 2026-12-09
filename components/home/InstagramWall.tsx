@@ -54,7 +54,7 @@ export default function InstagramWall({ posts, instagramUrl, initial = 3, step =
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="label text-gilt">@celebrations06</p>
-          <RevealText as="h2" id="ig-heading" className="display mt-4 text-[clamp(2.4rem,5.5vw,5.5rem)] leading-[0.92]">Straight from <em className="text-gilt">Instagram.</em></RevealText>
+          <RevealText as="h2" id="ig-heading" className="display mt-4 text-[clamp(2.4rem,5.5vw,5.5rem)] leading-[1.02]">Straight from <em className="text-gilt">Instagram.</em></RevealText>
         </div>
         <a href={instagramUrl} target="_blank" rel="noreferrer" className="btn-portal"><span className="dot" />Follow our work</a>
       </div>

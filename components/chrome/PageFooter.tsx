@@ -5,7 +5,7 @@ import RevealText from "@/components/motion/RevealText";
 export default function PageFooter({ instagramUrl, heading = "Let's make your moment unforgettable." }: { instagramUrl: string; heading?: string }) {
   return (
     <footer className="relative overflow-hidden border-t border-ivory/10 bg-nocturne px-[var(--gutter)] pb-10 pt-[14vh] text-ivory">
-      <RevealText as="p" className="display max-w-[14ch] text-[clamp(2.8rem,7vw,7.5rem)] leading-[0.9]">{heading}</RevealText>
+      <RevealText as="p" className="display max-w-[14ch] text-[clamp(2.8rem,7vw,7.5rem)] leading-[1.02]">{heading}</RevealText>
       <div className="mt-10 flex flex-wrap gap-3">
         <TransitionLink href="/design-your-event" curtainLabel="Studio" className="btn-portal solid"><span className="dot" />Design Your Event</TransitionLink>
         <TransitionLink href="/book-a-call" curtainLabel="Consultation" className="btn-portal">Book a Consultation</TransitionLink>

@@ -12,7 +12,7 @@
   position: absolute; z-index: 2; left: var(--gutter); bottom: 9vh; max-width: min(42rem, 60vw);
   pointer-events: none;
 }
-.title { margin: 0.6rem 0 0.9rem; font-size: clamp(2.8rem, 6.4vw, 7rem); line-height: 0.9; }
+.title { margin: 0.6rem 0 0.9rem; font-size: clamp(2.6rem, 5.6vw, 6rem); line-height: 1.02; }
 .titleLink { pointer-events: auto; display: inline-block; transition: color .6s var(--ease-expo); }
 .titleLink:hover { color: var(--gilt); font-style: italic; }
 .summary { margin: 0; max-width: 30rem; color: color-mix(in srgb, var(--ivory) 72%, transparent); font-size: 1rem; }

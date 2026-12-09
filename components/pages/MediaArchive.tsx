@@ -73,7 +73,7 @@ export default function MediaArchive({ items }: { items: MediaItem[] }) {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="label text-gilt">The archive · {photos} photographs · {films} films</p>
-          <RevealText as="h2" id="archive-heading" className="display mt-4 text-[clamp(2.6rem,6vw,6rem)] leading-[0.9]">Every setting, <em className="text-gilt">every detail.</em></RevealText>
+          <RevealText as="h2" id="archive-heading" className="display mt-4 text-[clamp(2.6rem,6vw,6rem)] leading-[1.02]">Every setting, <em className="text-gilt">every detail.</em></RevealText>
         </div>
         <div className="flex gap-1 rounded-full border border-ivory/20 p-1" role="tablist" aria-label="Filter archive">
           {([["all", "All"], ["image", "Photos"], ["video", "Films"]] as const).map(([key, label]) => (

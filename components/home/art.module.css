@@ -14,7 +14,7 @@
 .copy { position: absolute; z-index: 2; left: var(--gutter); bottom: 12vh; width: min(70vw, 60rem); pointer-events: none; }
 .numWrap { overflow: hidden; height: 1em; font-size: clamp(1.4rem, 2vw, 2rem); margin-bottom: 1rem; }
 .num { display: block; font-style: italic; }
-.name { margin: 0; font-size: clamp(3.2rem, 8.4vw, 10rem); text-wrap: balance; line-height: 0.86; letter-spacing: -0.05em; }
+.name { margin: 0; font-size: clamp(3rem, 7.4vw, 8.5rem); text-wrap: balance; line-height: 1; letter-spacing: -0.05em; }
 .line { margin: 1.4rem 0 0.8rem; font-size: clamp(1.4rem, 2.4vw, 2.4rem); line-height: 1.1; }
 .desc { margin: 0; max-width: 26rem; color: color-mix(in srgb, var(--ivory) 74%, transparent); }
 

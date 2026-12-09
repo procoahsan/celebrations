@@ -55,7 +55,7 @@ export default function ProjectDetail({ project, next, index, total }: { project
       <header className="grid min-h-[100svh] grid-cols-1 items-end gap-10 px-[var(--gutter)] pb-[8vh] pt-[calc(var(--nav-h)+6vh)] md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="label" data-meta><TransitionLink href="/portfolio" className="text-gilt hover:underline">Portfolio</TransitionLink> &nbsp;/&nbsp; {String(index + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}</p>
-          <h1 data-title className="display mt-6 text-[clamp(3.4rem,9vw,10rem)] leading-[0.86]">{project.title}</h1>
+          <h1 data-title className="display mt-6 text-[clamp(3rem,7.4vw,8rem)] leading-[1]">{project.title}</h1>
           <dl className="mt-10 grid max-w-xl grid-cols-2 gap-6 border-t border-ivory/15 pt-6" data-meta>
             <div><dt className="label text-mist">Setting</dt><dd className="mt-2">{project.eventType}</dd></div>
             <div><dt className="label text-mist">Media</dt><dd className="mt-2">{project.media.length} photographs &amp; films</dd></div>

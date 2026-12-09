@@ -17,7 +17,7 @@ export default async function ServicesPage() {
       </PageIntro>
       <ArtChapter categories={categories} heading="Settings" chapter={1} />
       <section className="surface-warm px-[var(--gutter)] py-[14vh]">
-        <RevealText as="h2" className="display max-w-[18ch] text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">How a setting comes together</RevealText>
+        <RevealText as="h2" className="display max-w-[18ch] text-[clamp(2.6rem,6vw,6rem)] leading-[1.02]">How a setting comes together</RevealText>
         <ol className="mt-16 grid gap-10 md:grid-cols-4">
           {[
             ["Conversation", "A consultation to understand the occasion, the people, the venue and the feeling."],
