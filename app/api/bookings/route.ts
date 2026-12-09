@@ -3,7 +3,7 @@ import { bookingSchema } from "@/lib/validation";
 import { createServiceClient } from "@/lib/supabase/service";
 import { getAvailability, slotDuration } from "@/lib/server/availability";
 import { createConsultationEvent } from "@/lib/integrations/google";
-import { emailLayout, escapeHtml, sendEmail } from "@/lib/server/email";
+import { emailButton, emailDetails, emailLayout, emailText, escapeHtml, firstName, sendEmail, siteLink } from "@/lib/server/email";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { env } from "@/lib/env";
 
@@ -60,14 +60,41 @@ export async function POST(request: Request) {
   // The booking is saved: never surface a later email problem to the client as a failure.
   let when = start.toISOString();
   try {
-    when = new Intl.DateTimeFormat("en-US", { timeZone: env.timezone, weekday: "long", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(start);
+    const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: env.timezone, ...o }).format(start);
+    const day = fmt({ weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    const time = fmt({ hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    when = `${day} at ${time}`;
+    const minutes = Math.round((end.getTime() - start.getTime()) / 60_000);
+    const site = siteLink("");
+    const first = firstName(input.name);
+
+    const clientBody = [
+      emailText(`Dear ${escapeHtml(first)},`),
+      emailText(confirmed
+        ? "Thank you for choosing The Celebrations. Your consultation is booked and we're already looking forward to hearing about your celebration."
+        : "Thank you for choosing The Celebrations. We've received your request and will confirm the time and send your meeting link shortly."),
+      emailDetails([["Date", day], ["Time", `${time} · ${minutes} minutes`], ["Where", "Google Meet video call"], ["Occasion", input.topic || null]]),
+      meetUrl ? emailButton("Join Google Meet", meetUrl) : "",
+      meetUrl ? emailText(`<span style="font-size:13px;color:#7d6563">A calendar invitation is on its way too. Meet link: <a href="${meetUrl}" style="color:#9b1c2e">${meetUrl}</a></span>`) : "",
+      `<div style="font-family:Georgia,serif;font-size:19px;color:#2a1219;padding:8px 0 10px">To make the most of our time</div>`,
+      emailText("Have a few photos or Instagram posts you love ready, plus your date, venue (if chosen) and rough guest count. Nothing needs to be final: that's what the conversation is for."),
+      emailText(`Want to sketch ideas first? Try our <a href="${site}/design-your-event" style="color:#9b1c2e">Event Studio</a> and bring your design along.`),
+      emailText("Need a different time? Simply reply to this email and we'll arrange it."),
+    ].join("");
+
+    const teamBody = [
+      emailDetails([["Client", input.name], ["Email", input.email], ["Phone", input.phone || null], ["When", when], ["Occasion", input.topic || null], ["Notes", input.notes || null], ["Meet", meetUrl]]),
+      emailButton("Open bookings", `${site}/admin/bookings`),
+      confirmed ? "" : emailText("Google Calendar isn't connected, so this one needs confirming by hand."),
+    ].join("");
+
     await Promise.all([
       sendEmail({
         to: input.email,
         subject: confirmed ? `Your consultation is confirmed · ${when}` : `We've received your consultation request · ${when}`,
-        html: emailLayout(confirmed ? "Your consultation is confirmed." : "Your request has arrived.", `<p>Dear ${escapeHtml(input.name)},</p><p>${confirmed ? "We look forward to meeting you" : "We have received your request for"} <strong>${when}</strong> (${env.timezone}).</p>${meetUrl ? `<p>Join on Google Meet: <a href="${meetUrl}">${meetUrl}</a><br/>A calendar invitation has also been sent to you.</p>` : `<p>We'll confirm the time and send your meeting link shortly.</p>`}<p>If you'd like to prepare, you can start a concept in our <a href="${env.siteUrl}/design-your-event">Event Studio</a>.</p>`),
+        html: emailLayout(confirmed ? "We can't wait to meet you." : "Your request has arrived.", clientBody, { eyebrow: confirmed ? "Consultation confirmed" : "Consultation requested", preheader: `${day} at ${time}${meetUrl ? " · Google Meet link inside" : ""}` }),
       }),
-      env.adminEmail ? sendEmail({ to: env.adminEmail, replyTo: input.email, subject: `Consultation ${confirmed ? "booked" : "requested"} · ${input.name} · ${when}`, html: emailLayout("New consultation", `<p>${escapeHtml(input.name)} · ${escapeHtml(input.email)} · ${escapeHtml(input.phone ?? "")}</p><p>${when}</p><p>${escapeHtml(input.topic)}</p><p>${escapeHtml(input.notes)}</p><p><a href="${env.siteUrl}/admin/bookings">Open bookings →</a></p>`) }) : Promise.resolve(),
+      env.adminEmail ? sendEmail({ to: env.adminEmail, replyTo: input.email, subject: `Consultation ${confirmed ? "booked" : "requested"} · ${input.name} · ${when}`, html: emailLayout(`New consultation with ${input.name}`, teamBody, { eyebrow: confirmed ? "Booked & on the calendar" : "Needs confirming" }) }) : Promise.resolve(),
     ]);
   } catch (e) {
     console.error("[bookings] email", e);

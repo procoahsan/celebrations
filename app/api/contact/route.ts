@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation";
 import { createServiceClient } from "@/lib/supabase/service";
-import { emailLayout, escapeHtml, sendEmail } from "@/lib/server/email";
+import { emailButton, emailDetails, emailLayout, emailQuote, emailText, escapeHtml, firstName, sendEmail, siteLink } from "@/lib/server/email";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { env } from "@/lib/env";
 
@@ -18,8 +18,28 @@ export async function POST(request: Request) {
   if (error) return NextResponse.json({ error: "We couldn't send your message. Please try again." }, { status: 500 });
 
   await Promise.all([
-    sendEmail({ to: input.email, subject: "Thank you for writing to The Celebrations", html: emailLayout("Thank you for reaching out.", `<p>Dear ${escapeHtml(input.name)},</p><p>We've received your message and will reply soon.</p><blockquote style="border-left:2px solid #c8a46a;padding-left:12px;color:#666">${escapeHtml(input.message)}</blockquote>`) }),
-    env.adminEmail ? sendEmail({ to: env.adminEmail, replyTo: input.email, subject: `New inquiry · ${input.name}`, html: emailLayout("New contact inquiry", `<p>${escapeHtml(input.name)} · ${escapeHtml(input.email)} · ${escapeHtml(input.phone ?? "")}</p><p>${escapeHtml(input.eventType)}</p><p>${escapeHtml(input.message)}</p>`) }) : Promise.resolve(),
+    sendEmail({
+      to: input.email,
+      subject: "Thank you for writing to The Celebrations",
+      html: emailLayout("Thank you for reaching out.", [
+        emailText(`Dear ${escapeHtml(firstName(input.name))},`),
+        emailText("Your message has reached our team and we'll be in touch soon. Here's what you sent us:"),
+        emailQuote(input.message),
+        emailText("If you'd like to talk it through face to face, book a free video consultation at a time that suits you."),
+        emailButton("Book a consultation", siteLink("/book-a-call")),
+        emailButton("Design your event", siteLink("/design-your-event"), "outline"),
+      ].join(""), { eyebrow: "Message received", preheader: "We've received your message and will reply soon." }),
+    }),
+    env.adminEmail ? sendEmail({
+      to: env.adminEmail,
+      replyTo: input.email,
+      subject: `New inquiry · ${input.name}`,
+      html: emailLayout(`New message from ${input.name}`, [
+        emailDetails([["Name", input.name], ["Email", input.email], ["Phone", input.phone || null], ["Occasion", input.eventType || null]]),
+        emailQuote(input.message),
+        emailText("Reply to this email to answer them directly."),
+      ].join(""), { eyebrow: "Contact form" }),
+    }) : Promise.resolve(),
   ]);
   return NextResponse.json({ ok: true });
 }

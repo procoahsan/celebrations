@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createServiceClient } from "@/lib/supabase/service";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
-import { emailLayout, sendEmail } from "@/lib/server/email";
+import { emailButton, emailLayout, emailText, sendEmail } from "@/lib/server/email";
 import { integrations } from "@/lib/env";
 
 export const runtime = "nodejs";
@@ -42,7 +42,11 @@ export async function POST(request: Request) {
     const sent = await sendEmail({
       to: email,
       subject: "Set your password · The Celebrations admin",
-      html: emailLayout("Set your password", `<p>Click the button below to choose a password for the admin portal. The link works once.</p><p style="margin:28px 0"><a href="${data.properties.action_link}" style="background:#0f0b0c;color:#f2ebe1;padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif">Set my password</a></p><p style="color:#888;font-size:13px">If you didn't ask for this, you can ignore this email.</p>`),
+      html: emailLayout("Set your password", [
+        emailText("Use the button below to choose a password for the admin portal. The link works once."),
+        emailButton("Set my password", data.properties.action_link),
+        emailText(`<span style="font-size:13px;color:#7d6563">If you didn't ask for this, you can ignore this email.</span>`),
+      ].join(""), { eyebrow: "Admin portal" }),
     });
     if (!sent.sent) return NextResponse.json({ error: "The email couldn't be sent. Please try again in a minute." }, { status: 502 });
     return NextResponse.json({ ok: true, message: GENERIC });

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { designSubmissionSchema } from "@/lib/validation";
 import { createServiceClient } from "@/lib/supabase/service";
-import { emailLayout, escapeHtml, sendEmail } from "@/lib/server/email";
+import { emailButton, emailDetails, emailLayout, emailQuote, emailText, escapeHtml, firstName, sendEmail, siteLink } from "@/lib/server/email";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { env } from "@/lib/env";
 
@@ -67,14 +67,25 @@ export async function POST(request: Request) {
       sendEmail({
         to: input.email,
         subject: `We've received your concept · ${data.reference_code}`,
-        html: emailLayout("Your concept has arrived.", `<p>Dear ${escapeHtml(input.name)},</p><p>Thank you for sending your celebration concept to The Celebrations. Our designers will review it and contact you to talk through details, availability and a quotation.</p><p style="font-family:monospace">Reference: ${data.reference_code}<br/>Event date: ${input.eventDate}<br/>Guests: ${input.guestCount}</p><p>Your moodboard is attached for your records. This concept is a starting point for our conversation, not a booking or quotation.</p>`),
+        html: emailLayout("Your concept has arrived.", [
+          emailText(`Dear ${escapeHtml(firstName(input.name))},`),
+          emailText("Thank you for designing with us. Our designers will look over your concept and get in touch to talk through details, availability and a quotation."),
+          emailDetails([["Reference", data.reference_code], ["Event date", input.eventDate], ["Guests", String(input.guestCount)], ["Location", input.location || null]]),
+          emailText("Your moodboard is attached for your records. It's the starting point for our conversation, not a booking or quotation."),
+          emailText("Ready to talk sooner? Book a free video consultation."),
+          emailButton("Book a consultation", siteLink("/book-a-call")),
+        ].join(""), { eyebrow: "Event Studio", preheader: `Reference ${data.reference_code} · our designers will be in touch` }),
         attachments: [{ filename: `concept-${data.reference_code}.jpg`, content: preview }],
       }),
       env.adminEmail ? sendEmail({
         to: env.adminEmail,
         replyTo: input.email,
         subject: `New studio concept · ${input.name} · ${input.eventDate}`,
-        html: emailLayout("New Event Studio submission", `<p><strong>${escapeHtml(input.name)}</strong> · ${escapeHtml(input.email)} · ${escapeHtml(input.phone)}</p><p>${escapeHtml(config.eventType ?? "")} · ${input.guestCount} guests · ${escapeHtml(input.budgetRange)} · ${escapeHtml(input.location)}</p><p>${escapeHtml(input.concept)}</p><p><a href="${env.siteUrl}/admin/submissions/${data.id}">Open in admin →</a></p>`),
+        html: emailLayout(`New concept from ${input.name}`, [
+          emailDetails([["Reference", data.reference_code], ["Name", input.name], ["Email", input.email], ["Phone", input.phone || null], ["Occasion", config.eventType ?? null], ["Event date", input.eventDate], ["Guests", String(input.guestCount)], ["Budget", input.budgetRange || null], ["Location", input.location || null]]),
+          input.concept ? emailQuote(input.concept) : "",
+          emailButton("Open in admin", siteLink(`/admin/submissions/${data.id}`)),
+        ].join(""), { eyebrow: "Event Studio submission" }),
         attachments: [{ filename: "board.jpg", content: preview }],
       }) : Promise.resolve({ sent: false }),
     ]);
