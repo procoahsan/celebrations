@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation";
 import { createServiceClient } from "@/lib/supabase/service";
-import { emailButton, emailDetails, emailLayout, emailQuote, emailText, escapeHtml, firstName, sendEmail, siteLink } from "@/lib/server/email";
+import { emailButton, emailDetails, emailLayout, emailQuote, emailText, escapeHtml, firstName, sendEmail, siteLink, teamInbox } from "@/lib/server/email";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { env } from "@/lib/env";
 
@@ -17,6 +17,7 @@ export async function POST(request: Request) {
   const { error } = await db.from("contact_inquiries").insert({ name: input.name, email: input.email, phone: input.phone || null, event_type: input.eventType || null, message: input.message });
   if (error) return NextResponse.json({ error: "We couldn't send your message. Please try again." }, { status: 500 });
 
+  const team = await teamInbox();
   await Promise.all([
     sendEmail({
       to: input.email,
@@ -30,8 +31,8 @@ export async function POST(request: Request) {
         emailButton("Design your event", siteLink("/design-your-event"), "outline"),
       ].join(""), { eyebrow: "Message received", preheader: "We've received your message and will reply soon." }),
     }),
-    env.adminEmail ? sendEmail({
-      to: env.adminEmail,
+    team ? sendEmail({
+      to: team,
       replyTo: input.email,
       subject: `New inquiry · ${input.name}`,
       html: emailLayout(`New message from ${input.name}`, [

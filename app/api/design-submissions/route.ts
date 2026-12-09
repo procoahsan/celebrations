@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { designSubmissionSchema } from "@/lib/validation";
 import { createServiceClient } from "@/lib/supabase/service";
-import { emailButton, emailDetails, emailLayout, emailQuote, emailText, escapeHtml, firstName, sendEmail, siteLink } from "@/lib/server/email";
+import { emailButton, emailDetails, emailLayout, emailQuote, emailText, escapeHtml, firstName, sendEmail, siteLink, teamInbox } from "@/lib/server/email";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { env } from "@/lib/env";
 
@@ -63,6 +63,7 @@ export async function POST(request: Request) {
     if (error) throw error;
 
     const preview = input.previewImage.split(",")[1];
+    const team = await teamInbox();
     await Promise.all([
       sendEmail({
         to: input.email,
@@ -77,8 +78,8 @@ export async function POST(request: Request) {
         ].join(""), { eyebrow: "Event Studio", preheader: `Reference ${data.reference_code} · our designers will be in touch` }),
         attachments: [{ filename: `concept-${data.reference_code}.jpg`, content: preview }],
       }),
-      env.adminEmail ? sendEmail({
-        to: env.adminEmail,
+      team ? sendEmail({
+        to: team,
         replyTo: input.email,
         subject: `New studio concept · ${input.name} · ${input.eventDate}`,
         html: emailLayout(`New concept from ${input.name}`, [

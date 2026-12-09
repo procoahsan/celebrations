@@ -1,6 +1,8 @@
 import "server-only";
 import { Resend } from "resend";
 import { env, integrations } from "@/lib/env";
+import { createServiceClient } from "@/lib/supabase/service";
+import { seedContent } from "@/lib/seed";
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 export { escape as escapeHtml };
@@ -73,6 +75,22 @@ ${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacit
 </td></tr></table></body></html>`;
 }
 
+/**
+ * Where team notifications go: ADMIN_NOTIFICATION_EMAIL, else the contact email saved in the admin
+ * panel, else the seeded business email. Lower-cased so providers treat it consistently.
+ */
+export async function teamInbox(): Promise<string | null> {
+  if (env.adminEmail) return env.adminEmail.trim().toLowerCase();
+  try {
+    const db = createServiceClient();
+    const { data } = db ? await db.from("site_settings").select("contact_email").limit(1).maybeSingle() : { data: null };
+    const saved = (data as { contact_email?: string | null } | null)?.contact_email;
+    return (saved || seedContent.contactEmail || "").trim().toLowerCase() || null;
+  } catch {
+    return seedContent.contactEmail?.toLowerCase() ?? null;
+  }
+}
+
 export interface SendResult { sent: boolean; reason?: string }
 
 export async function sendEmail(options: { to: string | string[]; subject: string; html: string; replyTo?: string; attachments?: { filename: string; content: string }[] }): Promise<SendResult> {
@@ -80,7 +98,7 @@ export async function sendEmail(options: { to: string | string[]; subject: strin
   try {
     const resend = new Resend(env.resendKey);
     // Client replies go to the team inbox unless a caller says otherwise.
-    const replyTo = options.replyTo ?? env.adminEmail ?? undefined;
+    const replyTo = options.replyTo ?? (await teamInbox()) ?? undefined;
     const { error } = await resend.emails.send({ from: env.resendFrom!, to: options.to, subject: options.subject, html: options.html, replyTo, attachments: options.attachments });
     if (error) { console.error("[email] not sent:", error.message); return { sent: false, reason: error.message }; }
     return { sent: true };

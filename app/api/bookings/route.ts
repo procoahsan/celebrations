@@ -3,7 +3,7 @@ import { bookingSchema } from "@/lib/validation";
 import { createServiceClient } from "@/lib/supabase/service";
 import { getAvailability, slotDuration } from "@/lib/server/availability";
 import { createConsultationEvent } from "@/lib/integrations/google";
-import { emailButton, emailDetails, emailLayout, emailText, escapeHtml, firstName, sendEmail, siteLink } from "@/lib/server/email";
+import { emailButton, emailDetails, emailLayout, emailText, escapeHtml, firstName, sendEmail, siteLink, teamInbox } from "@/lib/server/email";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { env } from "@/lib/env";
 
@@ -88,13 +88,14 @@ export async function POST(request: Request) {
       confirmed ? "" : emailText("Google Calendar isn't connected, so this one needs confirming by hand."),
     ].join("");
 
+    const team = await teamInbox();
     await Promise.all([
       sendEmail({
         to: input.email,
         subject: confirmed ? `Your consultation is confirmed · ${when}` : `We've received your consultation request · ${when}`,
         html: emailLayout(confirmed ? "We can't wait to meet you." : "Your request has arrived.", clientBody, { eyebrow: confirmed ? "Consultation confirmed" : "Consultation requested", preheader: `${day} at ${time}${meetUrl ? " · Google Meet link inside" : ""}` }),
       }),
-      env.adminEmail ? sendEmail({ to: env.adminEmail, replyTo: input.email, subject: `Consultation ${confirmed ? "booked" : "requested"} · ${input.name} · ${when}`, html: emailLayout(`New consultation with ${input.name}`, teamBody, { eyebrow: confirmed ? "Booked & on the calendar" : "Needs confirming" }) }) : Promise.resolve(),
+      team ? sendEmail({ to: team, replyTo: input.email, subject: `Consultation ${confirmed ? "booked" : "requested"} · ${input.name} · ${when}`, html: emailLayout(`New consultation with ${input.name}`, teamBody, { eyebrow: confirmed ? "Booked & on the calendar" : "Needs confirming" }) }) : Promise.resolve(),
     ]);
   } catch (e) {
     console.error("[bookings] email", e);
