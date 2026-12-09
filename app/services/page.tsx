@@ -16,7 +16,7 @@ export default async function ServicesPage() {
         These are the settings we design most often. Every event is composed from scratch around you, so if what you imagine isn&apos;t listed, tell us.
       </PageIntro>
       <ArtChapter categories={categories} heading="Settings" chapter={1} />
-      <section className="bg-ivory px-[var(--gutter)] py-[14vh] text-nocturne">
+      <section className="surface-warm px-[var(--gutter)] py-[14vh]">
         <RevealText as="h2" className="display max-w-[18ch] text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">How a setting comes together</RevealText>
         <ol className="mt-16 grid gap-10 md:grid-cols-4">
           {[

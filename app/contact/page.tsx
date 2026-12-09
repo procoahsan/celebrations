@@ -15,7 +15,7 @@ export default async function ContactPage() {
     { label: "Instagram", value: "@celebrations06", href: c.instagramUrl },
   ].filter(Boolean) as { label: string; value: string; href?: string }[];
   return (
-    <div className="bg-ivory text-nocturne">
+    <div className="surface-warm">
       <PageIntro tone="light" index="Write" label="Contact" title={<>Tell us what you&apos;re <em>dreaming of.</em></>} />
       <div className="grid gap-[8vw] px-[var(--gutter)] pb-[16vh] lg:grid-cols-[0.8fr_1.2fr]">
         <dl className="grid h-max gap-6">

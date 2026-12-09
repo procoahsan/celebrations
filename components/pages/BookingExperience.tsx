@@ -54,7 +54,7 @@ export default function BookingExperience() {
   const err = (n: string) => (status.kind === "error" && status.fields?.[n]?.[0]) || null;
 
   return (
-    <div ref={root} className="grid gap-[6vw] bg-ivory px-[var(--gutter)] pb-[14vh] text-nocturne lg:grid-cols-[1.15fr_0.85fr]">
+    <div ref={root} className="surface-warm grid gap-[6vw] px-[var(--gutter)] pb-[14vh] lg:grid-cols-[1.15fr_0.85fr]">
       <section aria-labelledby="pick-heading" className="min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-nocturne/15 pb-4">
           <h2 id="pick-heading" className="display text-4xl">Choose a time</h2>

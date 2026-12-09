@@ -69,7 +69,7 @@
 .footer > :last-child { margin-left: auto; }
 
 .ivory {
-  position: absolute; inset: 0; z-index: 3; background: var(--ivory);
+  position: absolute; inset: 0; z-index: 3; background: var(--surface-warm);
   clip-path: inset(100% 32% 0% 32% round 50% 50% 0 0);
   display: grid; place-items: center; pointer-events: none;
 }

@@ -14,7 +14,13 @@
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Shared warm surface for every light section: champagne to blush with soft gold and rose glows. */
 :root {
+  --surface-warm:
+    radial-gradient(48rem 34rem at 82% 18%, rgba(200, 164, 106, 0.3), transparent 70%),
+    radial-gradient(40rem 30rem at 4% 92%, rgba(155, 28, 46, 0.12), transparent 70%),
+    linear-gradient(100deg, #f8f0e6 0%, #f3e4d8 55%, #ecd6cc 100%);
+  --ink-warm: #2a1219;
   --nocturne: #0f0b0c;
   --velvet: #1c1316;
   --ivory: #f2ebe1;
@@ -169,3 +175,8 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select, html.ha
 
 /* Text set over photography or video: a layered, soft shadow keeps it readable on any frame. */
 .legible { text-shadow: 0 1px 2px rgba(15, 11, 12, 0.6), 0 0 0.9em rgba(15, 11, 12, 0.55), 0 0 2.4em rgba(15, 11, 12, 0.45); }
+
+/* Light sections: warm surface and a deep aubergine ink that reads comfortably on it. */
+/* Anchored to the window (desktop) and running mostly left-to-right, so stacked sections blend without seams. */
+.surface-warm { background: var(--surface-warm); background-attachment: fixed; color: var(--ink-warm); }
+@media (hover: none) { .surface-warm { background-attachment: scroll; } }
