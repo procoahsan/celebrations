@@ -95,7 +95,7 @@ export default function TransformationChapter({ title, sequence }: { title: stri
       // Frames scrub across the whole pin.
       tl.to(current.current, { frame: sequence.count - 1, duration: 1, onUpdate: () => draw(current.current.frame) }, 0);
       // The frame grows from the hero's arch to full bleed with a slow cinematic push-in.
-      tl.fromTo(q("[data-frame]"), { clipPath: desktop ? "inset(14% 34% 6% 34% round 999px 999px 0 0)" : "inset(16% 14% 10% 14% round 999px 999px 0 0)" },
+      tl.fromTo(q("[data-frame]"), { clipPath: desktop ? "inset(14% 34% 6% 34% round 999px 999px 0 0)" : "inset(40% 10% 6% 10% round 999px 999px 0 0)" },
         { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0 0)", duration: 0.3, ease: "power2.inOut" }, 0.22);
       tl.fromTo(q("canvas"), { scale: 1.18 }, { scale: 1, duration: 1 }, 0);
       // Readability rule: the type only turns white AFTER the footage fully covers the page (frame ends at 0.52),

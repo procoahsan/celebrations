@@ -1,18 +1,33 @@
-.section { position: relative; background: var(--ivory); color: var(--nocturne); padding: calc(var(--nav-h) + 8vh) var(--gutter) 14vh; overflow: hidden; }
+/* Warm champagne-to-blush backdrop with a soft gold glow behind the photo and a rose glow low left. */
+.section {
+  position: relative; color: #2a1219; padding: calc(var(--nav-h) + 8vh) var(--gutter) 14vh; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(42rem 32rem at 78% 38%, rgba(200, 164, 106, 0.34), transparent 70%),
+    radial-gradient(36rem 26rem at 6% 96%, rgba(155, 28, 46, 0.14), transparent 70%),
+    linear-gradient(155deg, #f8f0e6 0%, #f3e4d8 52%, #ecd6cc 100%);
+}
+/* Fine gold hairline framing the top of the section. */
+.section::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: calc(var(--nav-h) + 4vh); height: 1px; background: linear-gradient(90deg, transparent, rgba(200, 164, 106, 0.7), transparent); z-index: -1; }
 .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 5vw; align-items: center; }
-.title { margin: 1.6rem 0 1.4rem; font-size: clamp(3rem, 7vw, 8rem); line-height: 0.98; }
-.title em { color: var(--rouge); }
-.statement { max-width: 28rem; font-size: 1.1rem; margin: 0 0 2.6rem; color: color-mix(in srgb, var(--nocturne) 72%, transparent); }
+.title { margin: 1.6rem 0 1.4rem; font-size: clamp(3rem, 7vw, 8rem); line-height: 0.98; color: #2a1219; }
+/* Rose-to-gold gradient on the italic line. */
+.title em {
+  color: var(--rouge);
+  background: linear-gradient(100deg, #8e1b2b 0%, #a8324a 40%, #9a6f35 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;
+}
+.statement { max-width: 28rem; font-size: 1.15rem; line-height: 1.55; margin: 0 0 2.6rem; color: #4a3238; }
 
 .themes { border: 0; padding: 0; margin: 0 0 2.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .themes legend { margin-bottom: 1rem; opacity: 0.6; }
 .themes button {
   display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.7rem 1.1rem 0.7rem 0.8rem; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--nocturne) 22%, transparent); border-radius: 999px; background: transparent;
+  border: 1px solid rgba(42, 18, 25, 0.18); border-radius: 999px; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(6px);
   font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -0.01em; transition: background .5s, color .5s, border-color .5s;
 }
-.themes button:hover { border-color: var(--nocturne); }
-.themes button.on { background: var(--nocturne); color: var(--ivory); border-color: var(--nocturne); }
+.themes button:hover { border-color: #b98a4e; background: rgba(255, 255, 255, 0.85); }
+.themes button.on { background: #2a1219; color: #f8f0e6; border-color: #2a1219; box-shadow: 0 8px 24px -10px rgba(42, 18, 25, 0.5); }
 .chipDots { display: inline-flex; }
 .chipDots i { width: 12px; height: 12px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 1.5px var(--ivory); }
 .chipDots i:first-child { margin-left: 0; }
@@ -21,12 +36,16 @@
 
 .visual { position: relative; display: grid; justify-items: center; }
 .frame { position: relative; width: min(100%, 520px); aspect-ratio: 0.74; }
-.canvas { position: absolute; inset: 0; }
+/* Offset gold arch outline behind the photo, echoing the floral arches. */
+.frame::before { content: ""; position: absolute; inset: 0; transform: translate(18px, -18px); border: 1px solid rgba(185, 138, 78, 0.75); border-radius: 999px 999px 0 0; pointer-events: none; }
+.frame::after { content: ""; position: absolute; inset: 0; border-radius: 999px 999px 0 0; box-shadow: 0 40px 80px -40px rgba(42, 18, 25, 0.55); pointer-events: none; }
+.canvas { position: absolute; inset: 0; z-index: 1; }
 .fallbackImg { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 0 0; }
 
 .card {
   position: absolute; left: -2vw; bottom: 6%; width: min(19rem, 70%);
-  background: var(--nocturne); color: var(--ivory); padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: 1rem;
+  background: #2a1219; color: #f8f0e6; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: 1rem; z-index: 2;
+  border-top: 2px solid #c8a46a; box-shadow: 0 24px 50px -24px rgba(42, 18, 25, 0.6);
 }
 .moodMask { overflow: hidden; }
 .moodMask p { margin: 0; font-size: 1.6rem; font-style: italic; line-height: 1.05; }
