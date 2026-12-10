@@ -32,16 +32,16 @@ export default function ProjectIndex({ projects }: { projects: PortfolioProject[
               data-cursor="view"
               onPointerEnter={() => setHover(i)}
               onFocus={() => setHover(i)}
-              className="group grid grid-cols-[3rem_1fr] items-baseline gap-4 py-6 md:grid-cols-[4rem_1fr_16rem] md:py-8"
+              className="group grid grid-cols-[3rem_1fr] items-center gap-4 py-5 md:grid-cols-[4rem_1fr_16rem] md:py-6"
             >
               <span className="label text-gilt">{String(i + 1).padStart(2, "0")}</span>
-              <span className="display text-[clamp(2.2rem,5.5vw,5.6rem)] leading-none transition-[transform,color] duration-700 ease-[var(--ease-expo)] group-hover:translate-x-6 group-hover:italic group-hover:text-gilt">{p.title}</span>
+              <span className="display text-[clamp(1.6rem,3vw,2.75rem)] leading-tight transition-[transform,color] duration-700 ease-[var(--ease-expo)] group-hover:translate-x-3 group-hover:italic group-hover:text-gilt">{p.title}</span>
               <span className="label col-start-2 text-mist md:col-start-auto md:text-right">{p.eventType}</span>
             </TransitionLink>
           </li>
         ))}
       </ol>
-      <div ref={float} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10 hidden h-[22rem] w-[15rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden md:block" style={{ borderRadius: "999px 999px 0 0", opacity: hover === null ? 0 : 1, transform: `scale(${hover === null ? 0.6 : 1})`, transition: "opacity .4s, scale .6s" }}>
+      <div ref={float} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10 hidden h-[18rem] w-[12.5rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden md:block" style={{ borderRadius: "999px 999px 0 0", opacity: hover === null ? 0 : 1, transform: `scale(${hover === null ? 0.6 : 1})`, transition: "opacity .4s, scale .6s" }}>
         {projects.map((p, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={p.slug} src={p.cover.poster ?? p.cover.src} alt="" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" style={{ opacity: hover === i ? 1 : 0 }} loading="lazy" />
