@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { DM_Mono, Instrument_Sans, Playfair_Display } from "next/font/google";
 import ExperienceProvider from "@/components/providers/ExperienceProvider";
 import Navigation from "@/components/chrome/Navigation";
-import Cursor from "@/components/chrome/Cursor";
 import Curtain from "@/components/chrome/Curtain";
 import { getSiteContent } from "@/lib/content";
 import "./globals.css";
@@ -32,7 +31,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Navigation instagramUrl={content.instagramUrl} />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Curtain />
-        <Cursor />
       </body>
     </html>
   );
