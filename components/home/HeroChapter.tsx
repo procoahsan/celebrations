@@ -44,7 +44,9 @@ export default function HeroChapter({ title, statement, videos }: { title: strin
     const tl = gsap.timeline({ delay: 0.35 });
     tl.from(split.chars, { yPercent: 115, rotate: 6, duration: 1.6, stagger: 0.035, ease: "expo.out" })
       .from(q("[data-hero-rule]"), { scaleX: 0, transformOrigin: "left", duration: 1.4, ease: "expo.inOut" }, 0.5)
-      .fromTo(q("[data-hero-fade]"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12 }, 1.0);
+      .fromTo(q("[data-hero-fade]"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12 }, 1.0)
+      // Drop the per-letter masks once the letters have landed, so tails like g and y are never clipped.
+      .call(() => split.revert());
     return () => split.revert();
   }, { dependencies: [ready, reduced], scope: section });
 

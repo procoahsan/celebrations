@@ -92,3 +92,14 @@
   .aside { grid-column: 1 / -1; margin-top: 1.5rem; }
   .fallbackSide { display: none; }
 }
+
+/* Wide screens: the arches move into the right ~55% (see CinematicHeroScene), so the headline
+   becomes a left-hand column and never sits on top of the photos. */
+@media (min-aspect-ratio: 5/4) and (min-width: 768px) {
+  .title { grid-column: 1 / span 6; font-size: clamp(2.4rem, 4.9vw, 5.6rem); }
+  .w1 { padding-left: 3.5vw; }
+  .w2 { text-align: left; padding-left: 7vw; }
+  .aside { grid-column: 1 / span 6; }
+  .fallback { justify-content: flex-end; padding-right: 9vw; }
+  .fallback > :first-child { display: none; }
+}
