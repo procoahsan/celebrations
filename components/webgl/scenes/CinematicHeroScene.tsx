@@ -39,16 +39,16 @@ export default function CinematicHeroScene({ videos, progress, start, visible }:
   const look = useRef(new THREE.Vector3(0, 0.15, 0));
   const aspect = size.width / size.height;
   const narrow = aspect < 0.9;
-  // Wide screens: arches sit in the right ~55% so the headline has a clear column on the left.
+  // Wide screens: all three arches sit as a group in the right ~60%, leaving a clear headline column on the left.
   const wide = aspect > 1.25;
   // Frame the centre portal at ~78% of the viewport height (and width on portrait screens).
   const halfTan = Math.tan(THREE.MathUtils.degToRad(17));
-  const fitH = (PORTAL_H * 1.12) / (wide ? 0.7 : 0.78) / (2 * halfTan);
+  const fitH = (PORTAL_H * 1.12) / (wide ? 0.62 : 0.78) / (2 * halfTan);
   const fitW = (PORTAL_W * 1.12) / 0.62 / (2 * halfTan * aspect);
   const restZ = Math.max(fitH, fitW, 6.2);
-  const sideX = narrow ? 1.75 : wide ? 2.35 : 2.75;
-  // Camera offset that moves the centre arch to ~61% of the width (fades out as we dolly in).
-  const shiftX = wide ? 0.11 * 2 * restZ * halfTan * aspect : 0;
+  const sideX = narrow ? 1.75 : wide ? 2.1 : 2.75;
+  // Camera offset that moves the centre arch to ~66% of the width (fades out as we dolly in).
+  const shiftX = wide ? 0.16 * 2 * restZ * halfTan * aspect : 0;
   const sideZ = narrow ? -2.4 : -1.3;
 
   // Entrance choreography.
@@ -90,8 +90,7 @@ export default function CinematicHeroScene({ videos, progress, start, visible }:
 
     // Side portals drift apart and dim as the camera passes.
     const drift = eased * (narrow ? 1.6 : 2.4);
-    // On wide screens the left arch would sit behind the headline, so it stays hidden there.
-    if (left.current?.mesh) { left.current.mesh.position.x = -sideX - drift; left.current.mesh.visible = !wide; }
+    if (left.current?.mesh) { left.current.mesh.position.x = -sideX - drift; }
     if (right.current?.mesh) { right.current.mesh.position.x = sideX + drift; }
     [left.current, right.current].forEach((portal) => {
       if (portal?.material) { portal.material.uDim = 0.78 - eased * 0.5; portal.material.uSaturation = 0.85 - eased * 0.4; }

@@ -93,13 +93,15 @@
   .fallbackSide { display: none; }
 }
 
-/* Wide screens: the arches move into the right ~55% (see CinematicHeroScene), so the headline
+/* Wide screens: the three arches group in the right ~60% (see CinematicHeroScene), so the headline
    becomes a left-hand column and never sits on top of the photos. */
 @media (min-aspect-ratio: 5/4) and (min-width: 768px) {
-  .title { grid-column: 1 / span 6; font-size: clamp(2.4rem, 4.9vw, 5.6rem); }
-  .w1 { padding-left: 3.5vw; }
-  .w2 { text-align: left; padding-left: 7vw; }
-  .aside { grid-column: 1 / span 6; }
-  .fallback { justify-content: flex-end; padding-right: 9vw; }
-  .fallback > :first-child { display: none; }
+  .title { grid-column: 1 / span 5; font-size: clamp(2.2rem, 4.3vw, 5rem); }
+  .w1 { padding-left: 2.5vw; }
+  .w2 { text-align: left; padding-left: 5vw; }
+  .aside { grid-column: 1 / span 5; max-width: min(30rem, 31vw); }
+  .ctas { flex-wrap: wrap; }
+  .fallback { justify-content: flex-end; padding-right: 6vw; gap: 1.6vw; }
+  .fallbackCenter { height: 64vh; }
+  .fallbackSide { height: 50vh; }
 }
