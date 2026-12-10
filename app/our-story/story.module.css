@@ -29,20 +29,16 @@
   aspect-ratio: 0.78;
   border-radius: 999px 999px 0 0;
   overflow: hidden;
-  /* Backdrop the photo melts into at its edges. */
-  background: linear-gradient(165deg, #6e1a2b 0%, #9b1c2e 40%, #c8a46a 100%);
+  background: #e6bfb3;
   box-shadow: 0 50px 90px -45px rgba(42, 18, 25, 0.6);
 }
 .frame img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 55% 30%;
-  /* Fade the busy surroundings into the warm backdrop, keep her face and shoulders crisp. */
-  -webkit-mask-image: radial-gradient(ellipse 68% 74% at 58% 42%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 68% 74% at 58% 42%, #000 58%, transparent 100%);
 }
 .frame::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 60%, rgba(42, 18, 25, 0.35) 100%);
+  background: linear-gradient(180deg, transparent 70%, rgba(42, 18, 25, 0.22) 100%);
 }
 .caption {
   display: flex; flex-direction: column; gap: 0.35rem;
