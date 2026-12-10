@@ -38,7 +38,7 @@ export default function ProjectDetail({ project, next, index, total }: { project
     const q = gsap.utils.selector(root);
     const split = SplitText.create(q("[data-title]"), { type: "words,chars", mask: "chars", aria: "auto" });
     gsap.timeline({ delay: 0.25 })
-      .from(split.chars, { yPercent: 115, stagger: 0.03, duration: 1.4, ease: "expo.out" })
+      .from(split.chars, { yPercent: 150, stagger: 0.03, duration: 1.4, ease: "expo.out" })
       .from(q("[data-cover]"), { clipPath: "inset(100% 0 0 0 round 999px 999px 0 0)", duration: 1.8, ease: "expo.inOut" }, 0)
       .from(q("[data-meta]"), { autoAlpha: 0, y: 14, stagger: 0.08, duration: 1 }, 0.6);
     q("[data-media]").forEach((el: HTMLElement) => {

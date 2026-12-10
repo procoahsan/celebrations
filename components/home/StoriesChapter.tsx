@@ -32,7 +32,7 @@ export default function StoriesChapter({ testimonials, heading, instagramUrl, ph
     if (!current || reduced) return;
     const q = gsap.utils.selector(section);
     const split = SplitText.create(q("[data-quote]"), { type: "lines", mask: "lines", aria: "auto" });
-    gsap.from(split.lines, { yPercent: 105, duration: 0.9, stagger: 0.05, ease: "expo.out" });
+    gsap.from(split.lines, { yPercent: 150, duration: 0.9, stagger: 0.05, ease: "expo.out" });
     gsap.from(q("[data-caption] > *"), { autoAlpha: 0, y: 10, duration: 0.7, stagger: 0.06, delay: 0.25 });
     gsap.fromTo(q("[data-photo]"), { clipPath: "inset(100% 0 0 0 round 999px 999px 0 0)", scale: 1.12 }, { clipPath: "inset(0% 0 0 0 round 999px 999px 0 0)", scale: 1, duration: 1.1, ease: "expo.inOut" });
     gsap.fromTo(q("[data-layer]"), { rotate: (i) => (i % 2 ? 4 : -4) * 1.6, y: 30 }, { rotate: (i) => (i % 2 ? 4 : -4), y: 0, duration: 1.4, stagger: 0.05 });

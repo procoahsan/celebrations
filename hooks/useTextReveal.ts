@@ -43,7 +43,7 @@ export function useTextReveal<T extends HTMLElement>(ref: RefObject<T | null>, o
           el.classList.add("is-split");
           const targets = type === "chars" ? self.chars : type === "words" ? self.words : self.lines;
           return gsap.from(targets, {
-            yPercent: 118,
+            yPercent: 150,
             rotate: type === "lines" ? 0 : 4,
             duration,
             delay,

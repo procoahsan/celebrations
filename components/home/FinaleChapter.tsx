@@ -32,7 +32,7 @@ export default function FinaleChapter({ title, media, instagramUrl, chapter = 8 
     tl.fromTo(q("[data-finale-media]"), { clipPath: "inset(22% 41% 22% 41% round 999px 999px 0 0)" }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0 0)", duration: 0.55, ease: "power2.inOut" }, 0)
       .fromTo(q("[data-finale-media] video"), { scale: 1.4 }, { scale: 1, duration: 0.6 }, 0)
       .fromTo(q("[data-finale-pre]"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.15 }, 0)
-      .from(split.lines, { yPercent: 110, stagger: 0.06, duration: 0.25, ease: "power3.out" }, 0.45)
+      .from(split.lines, { yPercent: 150, stagger: 0.06, duration: 0.25, ease: "power3.out" }, 0.45)
       .from(q("[data-finale-cta]"), { autoAlpha: 0, y: 24, stagger: 0.05, duration: 0.15 }, 0.7)
       .from(q("[data-finale-foot]"), { autoAlpha: 0, duration: 0.12 }, 0.85);
     return () => split.revert();

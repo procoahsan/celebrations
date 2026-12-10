@@ -64,7 +64,7 @@ export default function GalleryChapter({ projects, heading, chapter = 3, pinLeng
     const title = q("[data-gallery-title]")[0];
     if (!title || reduced) return;
     const split = SplitText.create(title, { type: "words,chars", mask: "chars", aria: "auto" });
-    gsap.from(split.chars, { yPercent: 110, duration: 1, stagger: 0.018, ease: "expo.out" });
+    gsap.from(split.chars, { yPercent: 150, duration: 1, stagger: 0.018, ease: "expo.out" });
     gsap.fromTo(q("[data-gallery-meta]"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.06, delay: 0.15 });
     return () => split.revert();
   }, { dependencies: [active, reduced], scope: section, revertOnUpdate: true });

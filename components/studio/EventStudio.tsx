@@ -82,7 +82,7 @@ export default function EventStudio({ templates, initialTheme, title, statement 
     const q = gsap.utils.selector(root);
     const split = SplitText.create(q("[data-intro-title]"), { type: "words,chars", mask: "chars", aria: "auto" });
     gsap.timeline({ delay: 0.3 })
-      .from(split.chars, { yPercent: 110, duration: 1.4, stagger: 0.03, ease: "expo.out" })
+      .from(split.chars, { yPercent: 150, duration: 1.4, stagger: 0.03, ease: "expo.out" })
       .from(q("[data-intro-frame]"), { clipPath: "inset(100% 0 0 0 round 999px 999px 0 0)", duration: 1.8, ease: "expo.inOut" }, 0.1)
       .from(q("[data-intro-fade]"), { autoAlpha: 0, y: 16, stagger: 0.08, duration: 1 }, 0.7);
     return () => split.revert();

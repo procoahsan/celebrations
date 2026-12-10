@@ -66,7 +66,7 @@ export default function ArtChapter({ categories, heading, chapter = 4 }: { categ
     if (reduced) return;
     const name = SplitText.create(q("[data-art-name]"), { type: "words,chars", mask: "chars", aria: "auto" });
     const tl = gsap.timeline();
-    tl.from(name.chars, { yPercent: 120, rotate: 5, duration: 1.2, stagger: 0.025, ease: "expo.out" })
+    tl.from(name.chars, { yPercent: 150, rotate: 5, duration: 1.2, stagger: 0.025, ease: "expo.out" })
       .from(q("[data-art-num]"), { yPercent: 100, duration: 1, ease: "expo.out" }, 0)
       .from(q("[data-art-line]"), { autoAlpha: 0, x: -24, duration: 1 }, 0.2)
       .from(q("[data-art-desc]"), { autoAlpha: 0, y: 14, duration: 1 }, 0.3);
