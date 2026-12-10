@@ -8,6 +8,7 @@ import TransitionLink from "./TransitionLink";
 
 const LINKS = [
   { href: "/", label: "Home", word: "The Celebrations", image: "/media/img/crystal-arch-blue-sm.jpg" },
+  { href: "/our-story", label: "Our Story", word: "Our Story", image: "/media/img/founder-sm.jpg" },
   { href: "/portfolio", label: "Portfolio", word: "Portfolio", image: "/media/img/rouge-throne-stage-sm.jpg" },
   { href: "/services", label: "The Art", word: "The Art", image: "/media/img/mehndi-arch-teal-sm.jpg" },
   { href: "/design-your-event", label: "Event Studio", word: "Studio", image: "/media/img/ivory-arch-sanctuary-sm.jpg" },

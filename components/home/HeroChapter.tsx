@@ -110,6 +110,7 @@ export default function HeroChapter({ title, statement, videos }: { title: strin
           <div className={styles.ctas} data-hero-fade>
             <TransitionLink href="/design-your-event" curtainLabel="Studio" className="btn-portal solid"><span className="dot" />Design your event</TransitionLink>
             <TransitionLink href="/portfolio" curtainLabel="Portfolio" className="btn-portal">Explore the work</TransitionLink>
+            <TransitionLink href="/our-story" curtainLabel="Our Story" className="btn-portal">Our story</TransitionLink>
           </div>
         </div>
       </div>

@@ -13,6 +13,7 @@ export default function PageFooter({ instagramUrl, heading = "Let's make your mo
       <div className="mt-[12vh] flex flex-wrap items-center justify-between gap-6 border-t border-ivory/10 pt-6">
         <span className="display text-xl"><em className="text-gilt">The</em> Celebrations</span>
         <nav aria-label="Footer" className="label flex flex-wrap gap-6 opacity-80">
+          <TransitionLink href="/our-story">Our Story</TransitionLink>
           <TransitionLink href="/portfolio">Portfolio</TransitionLink>
           <TransitionLink href="/services">The Art</TransitionLink>
           <TransitionLink href="/reviews">Stories</TransitionLink>
