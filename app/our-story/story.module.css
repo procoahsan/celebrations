@@ -10,7 +10,7 @@
 }
 
 /* ---------- Portrait: arch frame on a rouge-to-gold backdrop ---------- */
-.portrait { position: sticky; top: calc(var(--nav-h) + 4vh); margin: 0; justify-self: center; width: min(100%, 400px, 58vh); }
+.portrait { position: sticky; top: calc(var(--nav-h) + 4vh); margin: 0; justify-self: center; width: min(100%, 460px, 66vh); }
 .halo {
   position: absolute; inset: -12% -16% 8%; z-index: 0; pointer-events: none;
   background:
@@ -26,7 +26,7 @@
 }
 .frame {
   position: relative; z-index: 1;
-  aspect-ratio: 0.6;
+  aspect-ratio: 0.78;
   border-radius: 999px 999px 0 0;
   overflow: hidden;
   background: #e6bfb3;
@@ -34,7 +34,7 @@
 }
 .frame img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 30%;
+  object-fit: cover; object-position: 50% 20%;
 }
 .frame::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;

@@ -22,7 +22,7 @@ export default async function OurStoryPage() {
             <span className={styles.outline} aria-hidden />
             <div className={styles.frame}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/img/founder.webp" alt="The founder of The Celebrations" width={900} height={1600} />
+              <img src="/media/img/founder.webp" alt="The founder of The Celebrations" width={740} height={950} />
             </div>
             <figcaption className={styles.caption}>
               <span className="label text-rouge">Founder</span>
